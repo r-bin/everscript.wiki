@@ -2,7 +2,7 @@
 
 | Command<br>(\*not vanilla) | Description |
 | --- | --- |
-| Sprite AI | E.g.<ul><li>`Magmar`: Rolls, shoots in the air and it lands on the `active player`, shoots at the `active player`)</li><li>`Vigor`: Throws a boomerang at the `active player`</li><li>`FootKnight`: Charges at a random player</li></ul> |
+| Sprite AI | Predefined by the sprite:<ul><li>`Magmar`: Rolls, shoots in the air and it lands on the `active player`, shoots at the `active player`)</li><li>`Vigor`: Throws a boomerang at the `active player`</li><li>`FootKnight`: Charges at a random player</li></ul> |
 | `Event`<br>Trigger based | <ul><li>On damage</li><li>On death</li><li>On talk\*</li></ul> |
 | `Event`<br>HP Thresholds | E.g.<ul><li>Updates HP after receiving damage (first damage after passing the threshold triggers this event)</li><li>Multiple thresholds can be added</li></ul> |
 | `Event`<br>Time based | E.g.<ul><li>Every X frames</li><li>Other events can reset the timer</li></ul> |
