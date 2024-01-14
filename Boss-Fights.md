@@ -2,11 +2,19 @@
 
 | Command<br>(*not vanilla) | Description |
 | --- | --- |
-| Event:<br>Trigger based | <ul><li>On damage</li><li>On death</li><li>On talk*</li></ul> |
-| Event:<br>HP Thresholds | E.g.<ul><li>Updates HP after receiving damage (first damage after passing the threshold triggers this event)</li><li>Multiple thresholds can be added</li></ul> |
-| Event:<br>Time based | E.g.<ul><li>Every X frames</li><li>Other events can reset the timer</li></ul> |
-| Action:<br>Casting spells | <ul><li>Projectile (`Flash`, `Fireball`)</li><li>Animation (`Acid Rain`, `Crush`, `Drain`, `Double Drain`, `Sting`, `Lightning Storm`, `Explosion`, `Corrosion`, `Nitro`, `Slow Burn`, `Heat Wave`, `Storm`, `Plague`)</li><li>Debuff (`Confound`, `Disrupt`, `Stop`)</li><li>Heal (`Heal`, `One Up`, `Cure`, `Miracle Cure`, `Forcefield`)</li></ul> |
-| Action:<br>Damage/Heal | <ul><li>Heal `X` by `Y` (E.g. Magmar + lava)</li><li>Damage `X` by `Y` (E.g. Thraxx knock back)</li></ul> |
-| Action:<br>Spawn enemy | E.g.<ul><li>Spawn enemy (E.g. Thraxx maggots)</li><li>Spawn enemy with properties on death (E.g. graveyard lizards, Mungola puppets, etc.)</li></ul> |
+| `Event`<br>Trigger based | <ul><li>On damage</li><li>On death</li><li>On talk*</li></ul> |
+| `Event`<br>HP Thresholds | E.g.<ul><li>Updates HP after receiving damage (first damage after passing the threshold triggers this event)</li><li>Multiple thresholds can be added</li></ul> |
+| `Event`<br>Time based | E.g.<ul><li>Every X frames</li><li>Other events can reset the timer</li></ul> |
+| `Action`<br>Casting spells | <ul><li>Projectile (`Flash`, `Fireball`)</li><li>Animation (`Acid Rain`, `Crush`, `Drain`, `Double Drain`, `Sting`, `Lightning Storm`, `Explosion`, `Corrosion`, `Nitro`, `Slow Burn`, `Heat Wave`, `Storm`, `Plague`)</li><li>Debuff (`Confound`, `Disrupt`, `Stop`)</li><li>Heal (`Heal`, `One Up`, `Cure`, `Miracle Cure`, `Forcefield`)</li></ul> |
+| `Action`<br>Damage/Heal | <ul><li>Heal `X` by `Y` (E.g. Magmar + lava)</li><li>Damage `X` by `Y` (E.g. Thraxx knock back)</li></ul> |
+| `Action`<br>Spawn enemy | E.g.<ul><li>Spawn enemy (E.g. Thraxx maggots)</li><li>Spawn enemy with properties on death (E.g. graveyard lizards, Mungola puppets, etc.)</li></ul> |
+| `Action`<br>Projectiles | E.g.<ul><li>Straight (E.g. Vigor audience throwing trash)</li><li>Upwards (E.g. Magmar, when shooting in the air)</li></ul> |
+| `Action`<br>Animate sprite | E.g.<ul><li>Talking (E.g. Graveyard lizards)</li><li>Casting (E.g. Minitaur, Terminator, etc.)</li></ul> |
 | Stacking sprites* | E.g.<ul><li>Sprite_1 = Sprite_2 + [5px, 0px]</li><li>Updates the position every frame</li></ul> |
 | Phases* | E.g.<ul><li>Cast `X` in phase 1</li><li>Cast `Y`, `Z` in phase 2</li></ul> |
+
+# Examples
+
+| Boss<br>(*not vanilla) | Description |
+| --- | --- |
+| Magmar | <ul><li>Sprite AI:<ul><li>Walking animation = Rolling (Has damage frames)</li><li>Shoots `projectiles` upwards, at the `active player`</li><li>Shoots `projectiles` at the `active player`</li></ul></li><li>On damage:<ul><li>Threshold 750 HP -> Cast `Heat Wave`</li><li>Threshold 500 HP -> Cast `Heat Wave`</li></ul></li><li>After `X` frames:<ul><li>Jump to lava + Heal self + Jump back</li></ul></li></ul> |
