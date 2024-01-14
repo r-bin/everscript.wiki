@@ -12,6 +12,8 @@
 | `Action`<br>Projectiles | E.g.<ul><li>Straight (E.g. `Vigor audience` throwing trash)</li><li>Upwards (E.g. `Magmar`, when shooting in the air)</li></ul> |
 | `Action`<br>Animate sprite | E.g.<ul><li>Talking (E.g. `Viper Commander`)</li><li>Casting (E.g. `Minitaur`, `Verminator`, etc.)</li></ul> |
 | `Action`<br>Sprite flags | E.g.<ul><li>Invisible (E.g. `Salabog` diving)</li><li>Invincible (E.g. ^)</li><li>AI Inactive</li><li>No Clip*</li></ul> |
+| `Action`<br>Sprite attributes | E.g.<ul><li>HP (E.g. The mini boss `Monk` is a regular one with altered HP)</li><li>Falling height (E.g. `Thraxx maggots`)</li><li>Jump height (E.g. during the waterfall cutscene the boy flies up and down, briefly)</li><li>Face direction (E.g. `Vigor` checks if he is being attacked from behind)</li><li>Damage type (E.g. `Vigor` checks if he is being attacked by a weapon or spell)</li><li>Palette*</li></ul> |
+| `Action`<br>Forced movement | E.g.<ul><li>Walking to coordinate (E.g. `raptors`)</li><li>Arching jump (E.g. `Magmar` jumping into the lava)</li><li>Low arching jump (E.g. `Bad Boy owls` are being dragged to the podium)</li></ul> |
 | Stacking sprites* | E.g.<ul><li>Sprite_1 = Sprite_2 + [5px, 0px]</li><li>Updates the position every frame</li></ul> |
 | Phases* | E.g.<ul><li>Cast `X` in phase 1</li><li>Cast `Y`, `Z` in phase 2</li></ul> |
 
