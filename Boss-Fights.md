@@ -11,6 +11,7 @@
 | `Action`<br>Spawn enemy | E.g.<ul><li>Spawn enemy (E.g. `Thraxx maggots`)</li><li>Spawn enemy with properties on death (E.g. `Viper Commander`, `Mungola puppets`, etc.)</li></ul> |
 | `Action`<br>Projectiles | E.g.<ul><li>Straight (E.g. `Vigor audience` throwing trash)</li><li>Upwards (E.g. `Magmar`, when shooting in the air)</li></ul> |
 | `Action`<br>Animate sprite | E.g.<ul><li>Talking (E.g. `Viper Commander`)</li><li>Casting (E.g. `Minitaur`, `Verminator`, etc.)</li></ul> |
+| `Action`<br>Sprite flags | E.g.<ul><li>Invisible (E.g. `Salabog` diving)</li><li>Invincible (E.g. ^)</li><li>AI Inactive</li><li>No Clip*</li></ul> |
 | Stacking sprites* | E.g.<ul><li>Sprite_1 = Sprite_2 + [5px, 0px]</li><li>Updates the position every frame</li></ul> |
 | Phases* | E.g.<ul><li>Cast `X` in phase 1</li><li>Cast `Y`, `Z` in phase 2</li></ul> |
 
