@@ -265,6 +265,15 @@
 | 0x0a89 | ⚙️ DOG_BASE_MAGIC_DEFENSE | Word | Dog base magic defense stat. |
 | 0x0a8b | ⚙️ DOG_EQUIPPED_COLLAR | Word | ID of currently equipped Dog collar / form item (Leather Collar, Spiky Collar, etc.). |
 | 0x0a9a | 🐶 DOG_LEVEL | Word | Dog companion character level (1..99). |
+| 0x0aa2 | 🛡️ DOG_FORM_BASE_DEFENSE | Word | Companion Stats: Active Dog form base physical defense rating ($8F:9471). |
+| 0x0aa4 | ⚔️ DOG_FORM_BASE_MAGIC_ATK | Word | Companion Stats: Active Dog form base magic attack power ($8F:9471). |
+| 0x0aa6 | ⚔️ DOG_FORM_BASE_HIT_RATE | Word | Companion Stats: Active Dog form base accuracy / hit rate ($8F:9471). |
+| 0x0aa8 | 🛡️ DOG_FORM_BASE_EVADE_RATE | Word | Companion Stats: Active Dog form base evasion / dodge rate ($8F:9471). |
+| 0x0aaa | 🛡️ DOG_FORM_BASE_MAGIC_DEF | Word | Companion Stats: Active Dog form base magic defense rating ($8F:9471). |
+| 0x0aac | ⚙️ DOG_FORM_SPEED_FACTOR | Word | Companion Stats: Active Dog form walking/running movement speed scale factor ($8F:9471). |
+| 0x0aae | ⚗️ DOG_FORM_SCENT_RADIUS | Word | Companion Stats: Active Dog form hidden alchemy ingredient sniffing detection radius ($8F:9471). |
+| 0x0ab0 | ⚔️ DOG_FORM_CHARGE_MULT | Word | Companion Stats: Active Dog form charge attack damage multiplier ($8F:9471). |
+| 0x0ab8 | ⚔️ DOG_FORM_ATTACK_RANGE | Word | Companion Stats: Active Dog form physical bite/dash attack hitbox range ($8F:9471). |
 | 0x0aba | ⚔️ CURRENT_WEAPON | Byte | Equipped weapon index (bone, axe, spear, bazooka, etc.). |
 | 0x0abe | 🛡️ CURRENT_ARMOR_COLLAR | Word |  |
 | 0x0ac0 | 🛡️ CURRENT_ARMOR_CHEST | Word |  |
@@ -275,6 +284,14 @@
 | 0x0acc | 💰 GOLD | Word | Gothica realm currency balance (Gold Coins). |
 | 0x0acf | 💰 CREDITS | Word | Omnitopia realm currency balance (Credits). |
 | 0x0ad2…0x0ada | ⚗️ SELECTED_ALCHEMY_0…8 | Byte×9 |  |
+| 0x0ad3 | ⚗️ RING_EQUIPPED_ALCH_1 | Byte | Alchemy Subsystem: Equipped formula ID in active Ring Menu quick-cast slot 1. |
+| 0x0ad4 | ⚗️ RING_EQUIPPED_ALCH_2 | Byte | Alchemy Subsystem: Equipped formula ID in active Ring Menu quick-cast slot 2. |
+| 0x0ad5 | ⚗️ RING_EQUIPPED_ALCH_3 | Byte | Alchemy Subsystem: Equipped formula ID in active Ring Menu quick-cast slot 3. |
+| 0x0ad6 | ⚗️ RING_EQUIPPED_ALCH_4 | Byte | Alchemy Subsystem: Equipped formula ID in active Ring Menu quick-cast slot 4. |
+| 0x0ad7 | ⚗️ RING_EQUIPPED_ALCH_5 | Byte | Alchemy Subsystem: Equipped formula ID in active Ring Menu quick-cast slot 5. |
+| 0x0ad8 | ⚗️ RING_EQUIPPED_ALCH_6 | Byte | Alchemy Subsystem: Equipped formula ID in active Ring Menu quick-cast slot 6. |
+| 0x0ad9 | ⚗️ RING_EQUIPPED_ALCH_7 | Byte | Alchemy Subsystem: Equipped formula ID in active Ring Menu quick-cast slot 7. |
+| 0x0ada | ⚗️ RING_EQUIPPED_ALCH_8 | Byte | Alchemy Subsystem: Equipped formula ID in active Ring Menu quick-cast slot 8. |
 | 0x0adb | ⚙️ CURRENT_ROOM_ID | Word | Active room / map ID index into master pointer table $9F:FDE7; passed to enter_room ($8E:E4E2). |
 | 0x0add | ⚔️ LEVEL_FIST | Word | Unused |
 | 0x0adf | ⚔️ LEVEL_1_SWORD | Word |  |
@@ -392,6 +409,10 @@
 | 0x1432 | ⚙️ ANIM_FRAME_HOLD_TIMER | Word | Remaining frame duration before advancing to next animated tile phase. |
 | 0x1434 | ⚙️ PENDING_TALK_TARGET_PTR | Word | Pointer to NPC actor entity currently being spoken to or interacted with ($FFFF = none). |
 | 0x143a | ⚙️ CAMERA_SECONDARY_ACTOR_PTR | Word | Pointer to secondary actor entity considered for camera framing (Dog at $7E:4F37). |
+| 0x143e | ⚙️ DOG_SPRITE_ANIM_RECORD | Byte | Companion Mechanics: Low byte of current Dog sprite animation record offset ($8F:9471). |
+| 0x143f | ⚙️ DOG_SPRITE_ANIM_BANK | Byte | Companion Mechanics: High byte / ROM bank of current Dog sprite animation record. |
+| 0x1443 | ⚙️ DOG_PORTRAIT_TILE_OFFSET | Word | UI Mechanics: Dog HUD portrait sprite VRAM tile offset ($8F:9471). |
+| 0x1445 | ⚙️ DOG_PORTRAIT_VRAM_TARGET | Word | UI Mechanics: Dog HUD portrait VRAM destination word address ($8F:9471). |
 | 0x1518 | ⚗️ HDMA_ACTIVE_BANK_PTR | Word | Pointer to active double-buffer table feeding HDMA channel tables. |
 | 0x151a | ⚗️ HDMA_BUFFER_A | Byte×36 | HDMA scanline table double-buffer Bank A (color gradients / perspective lines). |
 | 0x153e | ⚗️ HDMA_BUFFER_B | Byte×36 | HDMA scanline table double-buffer Bank B (color gradients / perspective lines). |
@@ -1012,6 +1033,8 @@
 | 0x4f61 | ⚙️ DOG_COLLISION_RADIUS | Word | Horizontal collision bounding box half-width for Dog entity (+$2A in entity struct). |
 | 0x4f71 | ⚙️ DOG_ELEVATION_Z | Word | Dog entity current vertical elevation / Z-height off ground plane (+$3A in entity struct). |
 | 0x4f73 | ⚙️ DOG_MOVEMENT_VELOCITY | Word | Movement velocity factor applied during Dog walking, running, and sniffing (+$3C in entity struct). |
+| 0x4fa5 | ⚙️ DOG_FORM_SCRIPT_PTR_LOW | Word | Companion Mechanics: Low 16-bit pointer to active Dog form animation walker script ($8F:9471). |
+| 0x4fa6 | ⚙️ DOG_FORM_SCRIPT_PTR_BANK | Byte | Companion Mechanics: Bank byte of active Dog form animation walker script. |
 | 0x4fe6 | ⚙️ MAP_ANIM_FRAMES | Byte×50 | Current animation frame indices for active map animated tile channels. |
 | 0x5018 | ⚙️ MAP_ANIM_TIMERS | Byte×50 | Countdown hold delay timers for active map animated tile channels. |
 | 0x504a | ⚙️ MAP_ANIM_CYCLES | Byte×50 | Loop cycle iteration counters for active map animated tile channels. |
