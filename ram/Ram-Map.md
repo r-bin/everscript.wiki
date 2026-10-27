@@ -68,7 +68,7 @@
 
 | Address | Name | Type | Notes |
 |---------|------|------|-------|
-| 0x0000 | ⚗️ ROOM_METATILE_GRID | Byte×49920 | Decompressed active room 16x16 metatile layout grid buffer. |
+| 0x0000 | ⚙️ DIRECT_PAGE_BLOCK | Byte×256 | Continuous 256-byte SNES Direct Page scratchpad ($7E:0000..$7E:00FF, CPU D=0x0000) containing math registers, camera coords, metasprite ptrs, VM registers, and loop counters. |
 | 0x0002 | ⚙️ DP_SCRATCH_02 | Word | Direct Page 16-bit math scratchpad; actor anchor screen X coordinate in sprite compositor (func_C09040); units digit in decimal conversion (func_C0870C); destination write pointer in LZSS decompression (method_0x03). |
 | 0x0003 | ⚙️ DP_DECIMAL_DIGIT_TENS | Byte | Tens digit in decimal ASCII conversion (func_C0870C); high byte of DP_SCRATCH_02. |
 | 0x0004 | ⚙️ DP_SCRATCH_04 | Word | Direct Page 16-bit math scratchpad; actor anchor screen Y coordinate in sprite compositor (func_C09040); hundreds digit in decimal conversion (func_C0870C). |
@@ -860,12 +860,12 @@
 | 0x2357 | ⚙️ Boy's 'mids destination [0x06] | Byte [SRAM] | 0 = outside; 1 = bottom (0x55); 2 = top (0x56); set by 'mids entry step-ons in [0x06], read in [0x06]/[0x55] enter scripts to handle boy/dog split |
 | 0x2358 | ⚙️ Dog's 'mids destination [0x06] | Byte [SRAM] | 0 = outside; 1 = bottom (0x55); 2 = top (0x56); set by 'mids entry step-ons in [0x06], read in [0x06]/[0x55] enter scripts to handle boy/dog split |
 | 0x2359…0x235e | (gap) | Byte×6 [SRAM] | Unmapped |
-| 0x235b | ⚙️ SAVED_PPU_MAIN_SCREEN_212C | Byte | PPU Subsystem: Backup of Main Screen register ($212C shadow) restored by opcode 0x82 ($8C:E20F). |
-| 0x235c | ⚙️ SAVED_PPU_SUB_SCREEN_212D | Byte | PPU Subsystem: Backup of Sub Screen register ($212D shadow) restored by opcode 0x82 ($8C:E20F). |
-| 0x235d | ⚙️ SAVED_PPU_COLOR_MATH_2131 | Byte | PPU Subsystem: Backup of Color Math designation register ($2131 shadow) restored by opcode 0x82. |
-| 0x235e | ⚙️ SAVED_PPU_ADD_SELECT_2130 | Byte | PPU Subsystem: Backup of Color Addition Select register ($2130 shadow) restored by opcode 0x82. |
-| 0x235f | CURRENT_WEAPON | Byte [SRAM] |  |
-| 0x2360 | CURRENT_WEAPON_TYPE | Byte [SRAM] | Current weapon class (0=Sword, 2=Axe, 4=Spear, 6=Bazooka). |
+| 0x235b | ⚙️ DOG_AI_BEHAVIOR_COMMAND | Byte | Dog companion AI behavioral state command (0=follow, 1=heel, 2=sniff/search, 3=attack). |
+| 0x235c | ⚙️ DOG_AI_ALERT_TIMER | Byte | Timer countdown ticks for dog barking / alert animation when scent is detected. |
+| 0x235d | ⚙️ DOG_AI_LEASH_DISTANCE | Byte | Maximum leash tether distance before Dog AI breaks combat to return to player. |
+| 0x235e | ⚙️ DOG_AI_COLLISION_MODE | Byte | Dog navigation collision mode (wall sliding vs direct waypoint pathing). |
+| 0x235f | ⚙️ DOG_COMPANION_ATTACK_MODE | Word | Companion attack behavior bitmask (passive, defend player, aggressive attack). |
+| 0x2360 | ⚙️ DOG_COMBAT_TARGET_PRIORITY | Word | Target priority selector for Dog AI (nearest enemy vs player's current target). |
 | 0x2363 | DOG_READ | Word [SRAM] | Active visual form and breed of dog companion (0=Wolf, 1=Greyhound, 2=Poodle, 3=Toaster). |
 | 0x236b | ⚙️ Market state / variant | Word [SRAM] | 0–3; randomized via RAND&3 in showcase mode; selects prophet behavior and OBJ 0x27 state [0x0a] |
 | 0x236d | ⚙️ ACCESS_CODE_D1 | Word [SRAM] | Access code digit 1 (range 1–3); generated once on first visit to [0x43] or [0x54]; displayed as OBJ 3 state in control room |
@@ -959,20 +959,20 @@
 | 0x2505 | ⚙️ SAVED_DOG_Y | Word [SRAM] | Dog Y position saved before entering alarm room from [0x43] |
 | 0x2513 | ⚙️ Market entry timer base [0x0a] | Word [SRAM] | Snapshot of GameTimer on first market entry; market expires after 0xc4e0 ticks (~5.7 min) |
 | 0x2515 | ⚙️ Market minutes remaining [0x0a/0x08] | Word [SRAM] | Countdown display value; decremented each minute; shown in trader "closing soon" dialogs |
-| 0x2517 | 🏺 ANNIHILATION_AMULET | Word [SRAM] |  |
-| 0x2519 | 🏺 BEADS | Word [SRAM] | Trading goods inventory; sold by beads vendor in [0x7b] |
-| 0x251b | 🏺 CERAMIC_POT | Word [SRAM] |  |
-| 0x251d | 🏺 CHICKEN | Word [SRAM] |  |
-| 0x251f | 🏺 GOLDEN_JACKAL | Word [SRAM] |  |
-| 0x2521 | 🏺 JEWELED_SCARAB | Word [SRAM] |  |
-| 0x2523 | 🏺 LIMESTONE_TABLET | Word [SRAM] |  |
-| 0x2525 | 🏺 PERFUME | Word [SRAM] |  |
+| 0x2517 | ⚙️ SRAM_CHEST_FLAGS_0 | Word | Persistent treasure chest / gourd collection bitmask words 0..1 (gourds 0..31 in Cartridge SRAM payload). |
+| 0x2519 | ⚙️ SRAM_CHEST_FLAGS_1 | Word | Persistent treasure chest / gourd collection bitmask words 2..3 (gourds 32..63). |
+| 0x251b | ⚙️ SRAM_CHEST_FLAGS_2 | Word | Persistent treasure chest / gourd collection bitmask words 4..5 (gourds 64..95). |
+| 0x251d | ⚙️ SRAM_CHEST_FLAGS_3 | Word | Persistent treasure chest / gourd collection bitmask words 6..7 (gourds 96..127). |
+| 0x251f | ⚙️ SRAM_CHEST_FLAGS_4 | Word | Persistent treasure chest / gourd collection bitmask words 8..9 (gourds 128..159). |
+| 0x2521 | ⚙️ SRAM_CHEST_FLAGS_5 | Word | Persistent treasure chest / gourd collection bitmask words 10..11 (gourds 160..191). |
+| 0x2523 | ⚙️ SRAM_CHEST_FLAGS_6 | Word | Persistent treasure chest / gourd collection bitmask words 12..13 (gourds 192..223). |
+| 0x2525 | ⚙️ SRAM_CHEST_FLAGS_7 | Word | Persistent treasure chest / gourd collection bitmask words 14..15 (gourds 224..255). |
 | 0x2527 | 🏺 RICE | Word [SRAM] |  |
 | 0x2529 | 🏺 SPICE | Word [SRAM] |  |
 | 0x252b | 🏺 SPOON | Word [SRAM] |  |
 | 0x252d | 🏺 TAPESTRY | Word [SRAM] |  |
 | 0x252f | 🏺 TICKET_FOR_EXHIBITION | Word [SRAM] |  |
-| 0x2533 | NEXT_ENEMY_FOLLOWS_ENTITY | Word [SRAM] | Consumed after enemy added |
+| 0x2533 | ⚙️ SRAM_BOSS_DEFEATED_FLAGS | Word | Persistent campaign boss defeat bitmask (Thraxx, Salabog, Magmar, Vigor, Megataur, Rimsala, Carltron). |
 | 0x2537 | STRING_PARAMETER_1 | Word [SRAM] |  |
 | 0x2539 | STRING_PARAMETER_2 | Word [SRAM] |  |
 | 0x253b | STRING_PARAMETER_3 | Word [SRAM] |  |
@@ -981,12 +981,18 @@
 | 0x2547…0x254c | (gap) | Byte×6 [SRAM] | Unmapped |
 | 0x254d | 📖 Prophet timer base [0x0a] | Word [SRAM] | Snapshot of GameTimer; resets prediction index if elapsed > 0x0e10 ticks |
 | 0x254f…0x2f51 | (gap: ~2563 bytes) | Byte×2563 [SRAM] | Unmapped |
-| 0x2834 | ⚙️ One-time B-trigger #1 (NPC spawn) [0x55] (0x01)<br>⚙️ Switch OBJ 8 [0x55] (0x02)<br>⚙️ Switch OBJ 9 [0x55] (0x04)<br>⚙️ Switch OBJ 11 [0x55] (0x08)<br>⚙️ Switch OBJ 10 [0x55] (0x10)<br>⚙️ Lever OBJ 17 [0x55] (0x20)<br>⚙️ Lever OBJ 18 [0x55] (0x40)<br>⚙️ Lever OBJ 19 [0x55] (0x80) | Byte [SRAM] | One-time switch/lever trigger flags — 'mids bottom [0x55]: each bit set on first activation, prevents repeat; loads NPC 0x59 (switch) or 0x5a (lever) and sets OBJ state 1 |
+| 0x2834 | ⚙️ SCRIPT_TEMP_REG_0 | Word | Script VM temporary evaluation register 0 / script variable base ($8C:D7E1, opcode $10..$18 indexed offset). |
 | 0x2835 | ⚙️ Bridge trap instability bits OBJ 22-29 (0x01/0x02/0x04/0x08/0x10/0x20/0x40/0x80) [0x28]; NPC slot pointer [0x2c][0x29] | Byte [RAM] | Session-local in [0x28] — bits 0x01–0x80 correspond to OBJs 22–29 first-crossing state; all cleared in fall reset sub; reused as NPC slot register ($2835) in other Halls rooms |
-| 0x2836 | ⚙️ Bridge trap 2nd-hit flag OBJ 17 [0x28] (0x04)<br>⚙️ Bridge trap 2nd-hit flag OBJ 18 [0x28] (0x08)<br>⚙️ Bridge trap 2nd-hit flag OBJ 19 [0x28] (0x10)<br>⚙️ Bridge trap 2nd-hit flag OBJ 20 [0x28] (0x20)<br>⚙️ Bridge trap 2nd-hit flag OBJ 21 [0x28] (0x40)<br>⚙️ Bridge trap 2nd-hit flag OBJ 22 [0x28] (0x80)<br>? OBJ 30/31 instability bits (0x01/0x02) | Byte [RAM] | Session-local; set on first crossing of each bridge section; triggers big fall sub on second crossing; all bits cleared in fall reset sub at `0x97ab84`; 0x01/0x02 possibly OBJ 30/31 instability (unconfirmed) |
+| 0x2836 | ⚙️ SCRIPT_TEMP_REG_1 | Word | Script VM temporary evaluation register 1 / loop counter operand ($8C:D860). |
 | 0x2837 | ⚙️ Bridge trap 2nd-hit flag OBJ 23 [0x28] (0x01)<br>⚙️ Bridge trap 2nd-hit flag OBJ 24 [0x28] (0x02)<br>⚙️ Bridge trap 2nd-hit flag OBJ 25 [0x28] (0x04)<br>? OBJ 26-31 2nd-hit bits (0x08/0x10/0x20/0x40/0x80) | Byte [RAM] | Session-local; same pattern as `$2836`; 0x08–0x80 extrapolated for OBJs 26–30 (unconfirmed) |
-| 0x2838 | ⚙️ Fall-sub re-entry guard [0x28] (0x02)<br>⚙️ Dog-close active [0x28] (0x04)<br>⚙️ Camera wide-view activated [0x28] (0x10) | Byte [RAM] | Session-local — 0x02: prevents double-trigger of big fall sub (set on fall entry, cleared in OBJ reset); 0x04: dog proximity flag for bridge section dog-close tiles; 0x10: one-time camera wide-view trigger |
+| 0x2838 | ⚙️ SCRIPT_RETURN_ADDR | Word | Script VM subroutine call return instruction pointer ($8C:D863). |
 | 0x2839…×0x28fb | General-purpose RAM | Byte×195 | Examples: entity slots, attack slots, dark forest layout; `$2856` = crater guard dialogue toggle [0x08] (session-local) |
+| 0x283a | ⚙️ SCRIPT_COND_FLAG | Word | Script VM conditional comparison test flag register (stores boolean result of comparisons for conditional branch opcodes). |
+| 0x283d | ⚙️ SCRIPT_INDIRECT_BANK | Word | Script VM indirect memory bank pointer register ($8C:D872). |
+| 0x283f | ⚙️ SCRIPT_SLEEP_ACCUM | Word | Script VM timer tick accumulator for thread sleep and delay opcodes ($8C:D875). |
+| 0x2841 | ⚙️ SCRIPT_EVENT_TRIGGER_PARAM | Word | Script VM event trigger identifier parameter word ($8C:ED6C). |
+| 0x2843 | ⚙️ SCRIPT_THREAD_PRIORITY | Word | Script VM thread scheduling priority override register ($8C:EE2C). |
+| 0x2859 | ⚙️ SCRIPT_EVAL_STACK | Word×6 | Script VM intermediate expression evaluation stack ($7E:2859..$7E:2865) for mathematical and logical opcodes. |
 | 0x28fc | ⚙️ SCRIPT_SLOT_00 | Byte×79 | Script VM execution thread slot 0 (primary room enter / cutscene script thread, stride 79 bytes). |
 | 0x294b | ⚙️ SCRIPT_SLOT_01 | Byte×79 | Script VM execution thread slot 1 (stride 79 bytes). |
 | 0x299a | ⚙️ SCRIPT_SLOT_02 | Byte×79 | Script VM execution thread slot 2 (stride 79 bytes). |
@@ -1306,6 +1312,9 @@
 | 0xc300 | ⚙️ ROOM_PALETTE_TABLE | Byte×1280 | Room tile palette index association table. |
 | 0xc800 | ⚗️ SHADOW_TILEMAP_BUF | Byte×512 | Staging buffer for HUD and text box background layer tilemap updates. |
 | 0xd81e | ⚗️ DIALOGUE_ASCII_BUFFER | Byte×10210 | Dialogue box decoded ASCII text string rasterization buffer. |
-| 0x7f0000 | ⚙️ ROOM_METATILE_GRID | Byte×8873 | Decompressed 16-bit room metatile index grid in Bank $7F ($7F:0000..$7F:22A8) populated by func_CC988D from ROM. |
+| 0x7f0000 | ⚙️ ROOM_METATILE_GRID | Byte×40960 | Primary decompressed 16-bit room metatile grid & collision geometry layer ($7F:0000..$7F:9FFF, up to 64×64 metatiles). |
 | 0x7fa000 | ⚙️ VIEWPORT_TILEMAP_COMPOSITE | Byte×674 | Active viewport screen tilemap composite staging buffer in Bank $7F ($7F:A000..$7F:A2A1). |
+| 0x7fc300 | ⚙️ ROOM_PALETTE_TABLE | Byte×1280 | Room tile palette index association table in Bank $7F ($7F:C300..$7F:C4A0). |
+| 0x7fc800 | ⚙️ SHADOW_TILEMAP_BUF | Byte×4096 | Staging buffer in Bank $7F ($7F:C800..$7F:D7FF) for HUD and dialogue text box tilemap transfers. |
 | 0x7fc844 | ⚙️ HUD_TEXTBOX_TILEMAP_STAGING | Byte×1593 | Staging buffer in Bank $7F ($7F:C844..$7F:CE7C) for HUD and dialogue text box tilemap transfers. |
+| 0x7fd81e | ⚙️ DIALOGUE_ASCII_BUFFER | Byte×10210 | Dialogue box decoded ASCII text string rasterization buffer in Bank $7F ($7F:D81E..$7F:FFFE, unpacked by $8C:CCF5). |
