@@ -99,6 +99,7 @@
 | 0x0080 | ⚙️ SCRIPT_CALL_STACK_PTR | Word | Call stack pointer for nested script subroutines (gosub). |
 | 0x0082 | ⚙️ SCRIPT_PC_FAR_PTR | Far Pointer | Active 24-bit instruction pointer ($82..$84) consumed by script_vm_opcode_dispatch ($8C:D09C). |
 | 0x0086 | ⚙️ SCRIPT_VM_FREEZE_GATE | Byte | Global script thread execution freeze flag (non-zero pauses script VM processing). |
+| 0x009f | ⚙️ AUDIO_APU_SYNC_COUNTER | Byte | Audio Engine: Handshake sequence synchronization counter byte verified against APU port $2142 ($8C:81E4). |
 | 0x00bf | ⚙️ CAMERA_BASE_X | Word | Base room viewport top-left world X coordinate before screen shake displacement. |
 | 0x00c1 | ⚙️ CAMERA_BASE_Y | Word | Base room viewport top-left world Y coordinate before screen shake displacement. |
 | 0x00c3 | ⚙️ SCREEN_SHAKING | Word [SRAM] | Game script variable: SCREEN SHAKING |
@@ -183,6 +184,12 @@
 | 0x039f | ⚙️ WINDOW_1_SELECTION_CURSOR | Word | Selection arrow position in secondary choice window 1. |
 | 0x03a1 | ⚙️ WINDOW_1_SELECTED_CHOICE | Word | Selected choice index in secondary choice window 1. |
 | 0x03a3 | ⚙️ WINDOW_1_STATE | Word | Secondary window 1 lifecycle state enum (0 = Closed, 1 = Opening, 2 = Open, 3 = Closing). |
+| 0x03e1 | ⚙️ SUBWINDOW_WIDTH | Word | UI Subsystem: Sub-menu window horizontal columns width (e.g. 4 columns, $8E:9EF0). |
+| 0x03e3 | ⚙️ SUBWINDOW_HEIGHT | Word | UI Subsystem: Sub-menu window vertical rows height (e.g. 1 row, $8E:9EF0). |
+| 0x03f1 | ⚙️ SUBWINDOW_VRAM_TILE_OFFSET | Word | UI Subsystem: Sub-menu window base VRAM tile offset ($0014, $8E:9EF0). |
+| 0x03f9 | ⚙️ SUBWINDOW_CURSOR_STRIDE | Word | UI Subsystem: Sub-menu cursor navigation step stride ($0008, $8E:9EF0). |
+| 0x03fb | ⚙️ SUBWINDOW_OPTIONS_COUNT | Word | UI Subsystem: Sub-menu selectable options item count ($8E:9EF0). |
+| 0x0403 | ⚙️ SUBWINDOW_STR_TABLE_PTR | Word | UI Subsystem: Sub-menu localized menu string key table pointer ($1924, $8E:9EF0). |
 | 0x051d | ⚙️ HUD_BOY_STATUS_WIDGET | Byte×68 | HUD graphics descriptor for Boy status bar, HP meter gauge, and numeric digit tilemaps ($7E:051D..$7E:0560). |
 | 0x0561 | ⚙️ HUD_DOG_STATUS_WIDGET | Byte×68 | HUD graphics descriptor for Dog status bar, HP meter gauge, and numeric digit tilemaps ($7E:0561..$7E:05A4). |
 | 0x05a7 | ⚙️ RING_MENU_CALLER_ACTOR | Word | Pointer to actor entity that opened active ring menu (Boy $7E:4E89 or Dog $7E:4F37). |
@@ -287,6 +294,7 @@
 | 0x0b09 | ⚙️ BOY_AI_AGGRESSION_SETTING | Word | Boy companion AI attack setting (0 = never attack, 1..5 = attack radius 50..130 pixels). |
 | 0x0b0b | ⚙️ ROOM_STEP_TRIGGER | Word | Pointer to step-on coordinate trigger descriptor table for current room. |
 | 0x0b0d | ⚙️ DOG_AI_AGGRESSION_SETTING | Word | Dog companion AI attack setting (0 = never attack, 1..5 = widest search radius). |
+| 0x0b0f | ⚔️ DOG_STAMINA_RECOVERY_RATE | Word | Combat Mechanics: Dog stamina recovery rate per frame tick (defaults to 2 in $8F:81BE). |
 | 0x0b19 | ⚙️ TIMER_1 | Word | Wave phase counter incremented per frame for HDMA underwater distortion. |
 | 0x0b1b | ⚙️ TIMER_2 | Word |  |
 | 0x0b1f | ⚙️ RING_MENU_SAVED_STACK_PTR | Word | Saved CPU stack pointer (S register) snapshot restored on ring menu closure. |
@@ -315,13 +323,16 @@
 | 0x0cd9 | ⚙️ RING_MENU_CONSUMABLES_CALLBEADS | Word | [pointer] |
 | 0x0dfb | ⚗️ DIALOGUE_QUEUE | Byte×24 | FIFO message queue buffering pending dialogue box display requests. |
 | 0x0e47 | 🎵 APU_TRANSFER_BLOCK_COUNT | Word | Number of bytes/blocks in active SPC700 transfer package (C:805B) |
+| 0x0e48 | ⚙️ AUDIO_TRANSFER_HIGH_FLAG | Byte | Audio Engine: High byte transfer flag for SPC700 block stream ($00 / $FF). |
 | 0x0e49 | 🎵 APU_TRANSFER_PTR | Word | Memory pointer tracking current audio transfer block in SNES ROM (C:805B) |
 | 0x0e4b | 🎵 ACTIVE_SONG | Byte | Currently playing song index (0x00–0x46); checked by SFX dispatcher at C:8236 to detect soundbank mismatches ("The Sound Glitch") |
 | 0x0e4d | 🎵 REQUESTED_SONG | Byte | Pending song index queued by script opcode 0x33 (C:828F) |
 | 0x0e4f | 🎵 AUDIO_FADE_PARAM | Word | Volume fade parameter passed during music transitions |
 | 0x0e51 | 🎵 APU_COMMAND_LOCK | Word | Audio subsystem busy lock & spinlock handshake counter (C:81FD) |
+| 0x0e52 | ⚙️ AUDIO_APU_SPINLOCK_HIGH | Byte | Audio Engine: High byte of APU spinlock word register ($7E:0E51..$7E:0E52). |
 | 0x0e65 | 🎵 APU_INTERRUPT_FLAG | Word | Audio interrupt communication flag; cleared during APU transfers |
 | 0x0e6b | ⚙️ NMITIMEN_MIRROR | Byte | Shadow copy of $4200 ($81 = NMI enabled, Auto-Joypad enabled). |
+| 0x0e6c | ⚗️ SHOP_MODE_CONFIG_MASK | Word | Shop Subsystem: Shop mode configuration bitmask (bit 2: standard weapons/armor, bit 3: alchemy ingredients satchel). |
 | 0x0e80 | ⚔️ WEAPON_CHARGE_METER | Word | Current physical attack charge meter level (0..100%). |
 | 0x0ea0 | ⚙️ DAMAGE_RESULT_REG | Word | Calculated damage output value produced by combat math routines. |
 | 0x0ea2 | ? | Word | Paired with $0eac; written by opcode 0x3f (NPC script setup); "set in lots of places" |
@@ -339,6 +350,7 @@
 | 0x0f3a | ⚙️ VRAM_DMA_LOCK | Byte | In-flight active transfer counter / lock flag for deferred VRAM DMA queue. |
 | 0x0f3c | ⚙️ CGRAM_DMA_LOCK | Byte | In-flight active transfer counter / lock flag for deferred CGRAM DMA queue. |
 | 0x0f3e | ⚙️ HUD_DRAW_SUPPRESSION_LOCK | Byte | In-flight lock counter suppressing HUD tilemap rendering when non-zero. |
+| 0x0f40 | ⚙️ ENTITY_PTR_DOG | Word | Entity Subsystem: Address pointer to Companion (Dog) entity slot in WRAM (defaults to $4F37; initialized in $8F:8144). |
 | 0x0f42 | ⚙️ CAMERA_TARGET_ACTOR_PTR | Word | Pointer to primary actor entity record tracked by camera (points to Boy at $7E:4E89). |
 | 0x0f44 | 🎥 VIEWPORT_SCROLL_Y | Word | Vertical world coordinate of top-left camera viewport boundary. |
 | 0x0f5a | ⚙️ RING_MENU_DEBUG | Word | [pointer] |
@@ -386,7 +398,27 @@
 | 0x15cc | ⚙️ DYNAMIC_COLLISION_OVERRIDE_COUNT | Word | Number of active dynamic collision grid metatile overrides in current room. |
 | 0x15d2 | 🎵 AUDIO_MUTING_FLAG | Byte | Set non-zero to silence background music during dramatic cutscenes. |
 | 0x15d6 | 🎥 APU_COMM_STATUS | Byte | Handshake status register for SPC700 data transfer synchronization. |
+| 0x15d8 | ⚙️ BG_TILEMAP_DMA_DEST_1 | Word | PPU Subsystem: VRAM destination word address 1 for BG tilemap row/col DMA transfer ($80:829C). |
+| 0x15da | ⚙️ BG_TILEMAP_DMA_DEST_2 | Word | PPU Subsystem: VRAM destination word address 2 for BG tilemap row/col DMA transfer. |
+| 0x15dc | ⚙️ BG_TILEMAP_DMA_DEST_3 | Word | PPU Subsystem: VRAM destination word address 3 for BG tilemap row/col DMA transfer. |
+| 0x15de | ⚙️ BG_TILEMAP_DMA_DEST_4 | Word | PPU Subsystem: VRAM destination word address 4 for BG tilemap row/col DMA transfer. |
+| 0x15e0 | ⚙️ BG_TILEMAP_DMA_DEST_5 | Word | PPU Subsystem: VRAM destination word address 5 for BG tilemap row/col DMA transfer. |
+| 0x15e2 | ⚙️ BG_TILEMAP_DMA_DEST_6 | Word | PPU Subsystem: VRAM destination word address 6 for BG tilemap row/col DMA transfer. |
+| 0x15e4 | ⚙️ BG_TILEMAP_DMA_DEST_7 | Word | PPU Subsystem: VRAM destination word address 7 for BG tilemap row/col DMA transfer. |
+| 0x15e6 | ⚙️ BG_TILEMAP_DMA_DEST_8 | Word | PPU Subsystem: VRAM destination word address 8 for BG tilemap row/col DMA transfer. |
+| 0x15e8 | ⚙️ BG_TILEMAP_DMA_DEST_9 | Word | PPU Subsystem: VRAM destination word address 9 for BG tilemap row/col DMA transfer. |
+| 0x15ea | ⚙️ BG_TILEMAP_DMA_DEST_10 | Word | PPU Subsystem: VRAM destination word address 10 for BG tilemap row/col DMA transfer. |
+| 0x15ec | ⚙️ BG_TILEMAP_DMA_DEST_11 | Word | PPU Subsystem: VRAM destination word address 11 for BG tilemap row/col DMA transfer. |
+| 0x15ee | ⚙️ BG_TILEMAP_DMA_DEST_12 | Word | PPU Subsystem: VRAM destination word address 12 for BG tilemap row/col DMA transfer. |
+| 0x15f0 | ⚙️ BG_TILEMAP_DMA_DEST_13 | Word | PPU Subsystem: VRAM destination word address 13 for BG tilemap row/col DMA transfer. |
+| 0x15f2 | ⚙️ BG_TILEMAP_DMA_DEST_14 | Word | PPU Subsystem: VRAM destination word address 14 for BG tilemap row/col DMA transfer. |
+| 0x15f4 | ⚙️ BG_TILEMAP_DMA_DEST_15 | Word | PPU Subsystem: VRAM destination word address 15 for BG tilemap row/col DMA transfer. |
+| 0x15f6 | ⚙️ BG_TILEMAP_DMA_DEST_16 | Word | PPU Subsystem: VRAM destination word address 16 for BG tilemap row/col DMA transfer. |
+| 0x15f8 | ⚙️ BG_TILEMAP_DMA_DEST_17 | Word | PPU Subsystem: VRAM destination word address 17 for BG tilemap row/col DMA transfer. |
 | 0x163c | ⚙️ VRAM_TILE_DMA_QUEUE | Byte×64 | Deferred VRAM tile pattern DMA upload request queue; processed during VBlank. |
+| 0x163e | ⚙️ BG_SEAM_DMA_DEST_1 | Word | PPU Subsystem: VRAM destination word address 1 for BG metatile seam DMA transfer ($80:82E4). |
+| 0x1640 | ⚙️ BG_SEAM_DMA_DEST_2 | Word | PPU Subsystem: VRAM destination word address 2 for BG metatile seam DMA transfer. |
+| 0x1642 | ⚙️ BG_SEAM_DMA_DEST_3 | Word | PPU Subsystem: VRAM destination word address 3 for BG metatile seam DMA transfer. |
 | 0x2200 | ⚙️ SRAM_START_MARKER | Word [SRAM] | Boundary marking start of battery-backed persistent save RAM ($7E:2200..$7E:27FF). |
 | 0x2210…0x2233 | 🧑 BOY_NAME | Byte×35 [SRAM] |  |
 | 0x2210 | 🧑 BOY_NAME_BUFFER | Byte×36 [SRAM] | Custom player character name string buffer (ASCII/tile indices). |
@@ -625,6 +657,7 @@
 | 0x2346 | ⚔️ AMMO_2 | Byte [SRAM] |  |
 | 0x2347 | ⚔️ AMMO_3 | Byte [SRAM] |  |
 | 0x2348 | 💰 CURRENCY_CURRENT | Byte [SRAM] |  |
+| 0x2349 | ⚔️ EQUIPMENT_PROFILE_INDEX | Word | Combat Subsystem: Active equipment/weapon profile index (indexes weapon stats table at $C4:3874, $8F:81C9). |
 | 0x234a | ? | Byte [SRAM] | Written 0x63 (=99) in room [0x38] enter script after intro; opcode 0x14; purpose unknown |
 | 0x234b | FAKE_HOUSE_ID | Word [SRAM] | // MISMATCH: `$234c` (high byte of this Word) is used independently as pirate ship section ID (1–5) set by [0x68] step-ons and read by [0x30] enter; may conflict with FAKE_HOUSE_ID high byte or high byte is repurposed |
 | 0x234d…0x234e | (gap) | Byte×2 [SRAM] | Unmapped |
@@ -638,6 +671,10 @@
 | 0x2357 | ⚙️ Boy's 'mids destination [0x06] | Byte [SRAM] | 0 = outside; 1 = bottom (0x55); 2 = top (0x56); set by 'mids entry step-ons in [0x06], read in [0x06]/[0x55] enter scripts to handle boy/dog split |
 | 0x2358 | ⚙️ Dog's 'mids destination [0x06] | Byte [SRAM] | 0 = outside; 1 = bottom (0x55); 2 = top (0x56); set by 'mids entry step-ons in [0x06], read in [0x06]/[0x55] enter scripts to handle boy/dog split |
 | 0x2359…0x235e | (gap) | Byte×6 [SRAM] | Unmapped |
+| 0x235b | ⚙️ SAVED_PPU_MAIN_SCREEN_212C | Byte | PPU Subsystem: Backup of Main Screen register ($212C shadow) restored by opcode 0x82 ($8C:E20F). |
+| 0x235c | ⚙️ SAVED_PPU_SUB_SCREEN_212D | Byte | PPU Subsystem: Backup of Sub Screen register ($212D shadow) restored by opcode 0x82 ($8C:E20F). |
+| 0x235d | ⚙️ SAVED_PPU_COLOR_MATH_2131 | Byte | PPU Subsystem: Backup of Color Math designation register ($2131 shadow) restored by opcode 0x82. |
+| 0x235e | ⚙️ SAVED_PPU_ADD_SELECT_2130 | Byte | PPU Subsystem: Backup of Color Addition Select register ($2130 shadow) restored by opcode 0x82. |
 | 0x235f | CURRENT_WEAPON | Byte [SRAM] |  |
 | 0x2360 | CURRENT_WEAPON_TYPE | Byte [SRAM] | Current weapon class (0=Sword, 2=Axe, 4=Spear, 6=Bazooka). |
 | 0x2363 | DOG_READ | Word [SRAM] | Active visual form and breed of dog companion (0=Wolf, 1=Greyhound, 2=Poodle, 3=Toaster). |
@@ -680,6 +717,8 @@
 | 0x23d9 | UNKNOWN_ETERNAL_DUST_DROP_PROPERTY | Word [SRAM] | Boss rush |
 | 0x23db | ⚙️ QUEUED_ROOM_EXIT_TRIGGER_0 | Word | ID of door or boundary exit trigger tripped by player ($FFFF = none). |
 | 0x23dd | ⚙️ QUEUED_ROOM_EXIT_TRIGGER_1 | Word | Secondary queued room transition exit trigger ID ($FFFF = none). |
+| 0x23e5 | ⚙️ STATS_PTR_BOY | Word | Entity Subsystem: Pointer to Boy persistent base stats block ($0A26; initialized in $8F:8090). |
+| 0x23e7 | ⚙️ STATS_PTR_DOG | Word | Entity Subsystem: Pointer to Dog persistent base stats block ($0A70; initialized in $8F:8130). |
 | 0x23e9 | ⚙️ CAMERA_ROOM_BOUND_LEFT | Word | Left boundary clamp limit (pixels) for active room camera. |
 | 0x23eb | ⚙️ CAMERA_ROOM_BOUND_TOP | Word | Top boundary clamp limit (pixels) for active room camera. |
 | 0x23ed | ⚙️ CAMERA_ROOM_BOUND_RIGHT | Word | Right boundary clamp limit (pixels) for active room camera. |
@@ -778,7 +817,42 @@
 | 0x2dec | ⚙️ SCRIPT_SLOT_16 | Byte×79 | Script VM execution thread slot 16 (stride 79 bytes). |
 | 0x2e3b | ⚙️ SCRIPT_SLOT_17 | Byte×79 | Script VM execution thread slot 17 (stride 79 bytes). |
 | 0x2e8a | ⚙️ SCRIPT_SLOT_18 | Byte×79 | Script VM execution thread slot 18 (stride 79 bytes). |
+| 0x2ed6 | ⚗️ FORMULA_LVL_ACID_RAIN | Word | Alchemy Progression: Current level (0..9) for formula Acid Rain ($91:D850). |
+| 0x2ed8 | ⚗️ FORMULA_LVL_ATLAS | Word | Alchemy Progression: Current level (0..9) for formula Atlas ($91:D850). |
 | 0x2ed9 | ⚙️ SCRIPT_SLOT_19 | Byte×79 | Script VM execution thread slot 19 (stride 79 bytes). |
+| 0x2eda | ⚗️ FORMULA_LVL_BARRIER | Word | Alchemy Progression: Current level (0..9) for formula Barrier ($91:D850). |
+| 0x2edc | ⚗️ FORMULA_LVL_CALL_UP | Word | Alchemy Progression: Current level (0..9) for formula Call Up ($91:D850). |
+| 0x2ede | ⚗️ FORMULA_LVL_CORROSION | Word | Alchemy Progression: Current level (0..9) for formula Corrosion ($91:D850). |
+| 0x2ee0 | ⚗️ FORMULA_LVL_CRUSH | Word | Alchemy Progression: Current level (0..9) for formula Crush ($91:D850). |
+| 0x2ee2 | ⚗️ FORMULA_LVL_CURE | Word | Alchemy Progression: Current level (0..9) for formula Cure ($91:D850). |
+| 0x2ee4 | ⚗️ FORMULA_LVL_DEFEND | Word | Alchemy Progression: Current level (0..9) for formula Defend ($91:D850). |
+| 0x2ee6 | ⚗️ FORMULA_LVL_DOUBLE_DRAIN | Word | Alchemy Progression: Current level (0..9) for formula Double Drain ($91:D850). |
+| 0x2ee8 | ⚗️ FORMULA_LVL_DRAIN | Word | Alchemy Progression: Current level (0..9) for formula Drain ($91:D850). |
+| 0x2eea | ⚗️ FORMULA_LVL_ENERGIZE | Word | Alchemy Progression: Current level (0..9) for formula Energize ($91:D850). |
+| 0x2eec | ⚗️ FORMULA_LVL_ESCAPE | Word | Alchemy Progression: Current level (0..9) for formula Escape ($91:D850). |
+| 0x2eee | ⚗️ FORMULA_LVL_EXPLOSION | Word | Alchemy Progression: Current level (0..9) for formula Explosion ($91:D850). |
+| 0x2ef0 | ⚗️ FORMULA_LVL_FIREBALL | Word | Alchemy Progression: Current level (0..9) for formula Fireball ($91:D850). |
+| 0x2ef2 | ⚗️ FORMULA_LVL_FIRE_POWER | Word | Alchemy Progression: Current level (0..9) for formula Fire Power ($91:D850). |
+| 0x2ef4 | ⚗️ FORMULA_LVL_FLASH | Word | Alchemy Progression: Current level (0..9) for formula Flash ($91:D850). |
+| 0x2ef6 | ⚗️ FORMULA_LVL_FORCE_FIELD | Word | Alchemy Progression: Current level (0..9) for formula Force Field ($91:D850). |
+| 0x2ef8 | ⚗️ FORMULA_LVL_HARD_BALL | Word | Alchemy Progression: Current level (0..9) for formula Hard Ball ($91:D850). |
+| 0x2efa | ⚗️ FORMULA_LVL_HEAL | Word | Alchemy Progression: Current level (0..9) for formula Heal ($91:D850). |
+| 0x2efc | ⚗️ FORMULA_LVL_LANCE | Word | Alchemy Progression: Current level (0..9) for formula Lance ($91:D850). |
+| 0x2efe | ⚗️ FORMULA_LVL_LASER | Word | Alchemy Progression: Current level (0..9) for formula Laser ($91:D850). |
+| 0x2f00 | ⚗️ FORMULA_LVL_LEVITATE | Word | Alchemy Progression: Current level (0..9) for formula Levitate ($91:D850). |
+| 0x2f02 | ⚗️ FORMULA_LVL_LIGHTNING_STORM | Word | Alchemy Progression: Current level (0..9) for formula Lightning Storm ($91:D850). |
+| 0x2f04 | ⚗️ FORMULA_LVL_MIRACLE_CURE | Word | Alchemy Progression: Current level (0..9) for formula Miracle Cure ($91:D850). |
+| 0x2f06 | ⚗️ FORMULA_LVL_NITRO | Word | Alchemy Progression: Current level (0..9) for formula Nitro ($91:D850). |
+| 0x2f08 | ⚗️ FORMULA_LVL_ONE_UP | Word | Alchemy Progression: Current level (0..9) for formula One Up ($91:D850). |
+| 0x2f0a | ⚗️ FORMULA_LVL_REFLECT | Word | Alchemy Progression: Current level (0..9) for formula Reflect ($91:D850). |
+| 0x2f0c | ⚗️ FORMULA_LVL_REGROWTH | Word | Alchemy Progression: Current level (0..9) for formula Regrowth ($91:D850). |
+| 0x2f0e | ⚗️ FORMULA_LVL_REVEALER | Word | Alchemy Progression: Current level (0..9) for formula Revealer ($91:D850). |
+| 0x2f10 | ⚗️ FORMULA_LVL_REVIVE | Word | Alchemy Progression: Current level (0..9) for formula Revive ($91:D850). |
+| 0x2f12 | ⚗️ FORMULA_LVL_SLOW_BURN | Word | Alchemy Progression: Current level (0..9) for formula Slow Burn ($91:D850). |
+| 0x2f14 | ⚗️ FORMULA_LVL_SPEED | Word | Alchemy Progression: Current level (0..9) for formula Speed ($91:D850). |
+| 0x2f16 | ⚗️ FORMULA_LVL_STING | Word | Alchemy Progression: Current level (0..9) for formula Sting ($91:D850). |
+| 0x2f18 | ⚗️ FORMULA_LVL_STOP | Word | Alchemy Progression: Current level (0..9) for formula Stop ($91:D850). |
+| 0x2f1a | ⚗️ FORMULA_LVL_SUPER_HEAL | Word | Alchemy Progression: Current level (0..9) for formula Super Heal ($91:D850). |
 | 0x2f28 | ⚙️ SCRIPT_SLOT_QUEUE_TAIL | Word | End sentinel and boundary limit pointer of Script VM thread pool ($7E:28FC..$7E:2F28). |
 | 0x2f52 | ⚗️ LEVEL_LOW_ACID_RAIN | Word [SRAM] |  |
 | 0x2f54 | ⚗️ LEVEL_LOW_ATLAS | Word [SRAM] |  |
@@ -851,8 +925,42 @@
 | 0x2fda | ⚗️ LEVEL_HIGH_STOP | Word [SRAM] |  |
 | 0x2fdc | ⚗️ LEVEL_HIGH_SUPER_HEAL | Word [SRAM] |  |
 | 0x2fde…0x2ff5 | 🧪 INGREDIENT_USAGE_STATS | Byte×24 [SRAM] | Lifetime usage count per ingredient (Wax=0x2fde, Water=0x2fdf, ..., Acorn=0x2ff5) |
+| 0x2fe0 | ⚗️ FORMULA_USAGE_ATLAS | Word | Alchemy Statistics: Total lifetime casts counter for formula Atlas ($91:D800). |
+| 0x2fe2 | ⚗️ FORMULA_USAGE_BARRIER | Word | Alchemy Statistics: Total lifetime casts counter for formula Barrier ($91:D800). |
+| 0x2fe4 | ⚗️ FORMULA_USAGE_CALL_UP | Word | Alchemy Statistics: Total lifetime casts counter for formula Call Up ($91:D800). |
+| 0x2fe6 | ⚗️ FORMULA_USAGE_CORROSION | Word | Alchemy Statistics: Total lifetime casts counter for formula Corrosion ($91:D800). |
+| 0x2fe8 | ⚗️ FORMULA_USAGE_CRUSH | Word | Alchemy Statistics: Total lifetime casts counter for formula Crush ($91:D800). |
+| 0x2fea | ⚗️ FORMULA_USAGE_CURE | Word | Alchemy Statistics: Total lifetime casts counter for formula Cure ($91:D800). |
+| 0x2fec | ⚗️ FORMULA_USAGE_DEFEND | Word | Alchemy Statistics: Total lifetime casts counter for formula Defend ($91:D800). |
+| 0x2fee | ⚗️ FORMULA_USAGE_DOUBLE_DRAIN | Word | Alchemy Statistics: Total lifetime casts counter for formula Double Drain ($91:D800). |
+| 0x2ff0 | ⚗️ FORMULA_USAGE_DRAIN | Word | Alchemy Statistics: Total lifetime casts counter for formula Drain ($91:D800). |
+| 0x2ff2 | ⚗️ FORMULA_USAGE_ENERGIZE | Word | Alchemy Statistics: Total lifetime casts counter for formula Energize ($91:D800). |
+| 0x2ff4 | ⚗️ CURRENCY_FORMATTED_STRING_BUF | Byte×16 | UI Subsystem: Formatted decimal string output buffer for currency window ($80:B21F / $8C:E628). |
 | 0x2ff6…0x2833 | (gap) | Byte | Unmapped |
+| 0x2ff8 | ⚗️ FORMULA_USAGE_FIREBALL | Word | Alchemy Statistics: Total lifetime casts counter for formula Fireball ($91:D800). |
+| 0x2ffa | ⚗️ FORMULA_USAGE_FIRE_POWER | Word | Alchemy Statistics: Total lifetime casts counter for formula Fire Power ($91:D800). |
+| 0x2ffc | ⚗️ FORMULA_USAGE_FLASH | Word | Alchemy Statistics: Total lifetime casts counter for formula Flash ($91:D800). |
+| 0x2ffe | ⚗️ FORMULA_USAGE_FORCE_FIELD | Word | Alchemy Statistics: Total lifetime casts counter for formula Force Field ($91:D800). |
+| 0x3000 | ⚗️ FORMULA_USAGE_HARD_BALL | Word | Alchemy Statistics: Total lifetime casts counter for formula Hard Ball ($91:D800). |
+| 0x3002 | ⚗️ FORMULA_USAGE_HEAL | Word | Alchemy Statistics: Total lifetime casts counter for formula Heal ($91:D800). |
+| 0x3004 | ⚗️ FORMULA_USAGE_LANCE | Word | Alchemy Statistics: Total lifetime casts counter for formula Lance ($91:D800). |
+| 0x3006 | ⚗️ FORMULA_USAGE_LASER | Word | Alchemy Statistics: Total lifetime casts counter for formula Laser ($91:D800). |
+| 0x3008 | ⚗️ FORMULA_USAGE_LEVITATE | Word | Alchemy Statistics: Total lifetime casts counter for formula Levitate ($91:D800). |
+| 0x300a | ⚗️ FORMULA_USAGE_LIGHTNING_STORM | Word | Alchemy Statistics: Total lifetime casts counter for formula Lightning Storm ($91:D800). |
+| 0x300c | ⚗️ FORMULA_USAGE_MIRACLE_CURE | Word | Alchemy Statistics: Total lifetime casts counter for formula Miracle Cure ($91:D800). |
+| 0x300e | ⚗️ FORMULA_USAGE_NITRO | Word | Alchemy Statistics: Total lifetime casts counter for formula Nitro ($91:D800). |
+| 0x3010 | ⚗️ FORMULA_USAGE_ONE_UP | Word | Alchemy Statistics: Total lifetime casts counter for formula One Up ($91:D800). |
+| 0x3012 | ⚗️ FORMULA_USAGE_REFLECT | Word | Alchemy Statistics: Total lifetime casts counter for formula Reflect ($91:D800). |
+| 0x3014 | ⚗️ FORMULA_USAGE_REGROWTH | Word | Alchemy Statistics: Total lifetime casts counter for formula Regrowth ($91:D800). |
+| 0x3016 | ⚗️ FORMULA_USAGE_REVEALER | Word | Alchemy Statistics: Total lifetime casts counter for formula Revealer ($91:D800). |
+| 0x3018 | ⚗️ FORMULA_USAGE_REVIVE | Word | Alchemy Statistics: Total lifetime casts counter for formula Revive ($91:D800). |
+| 0x301a | ⚗️ FORMULA_USAGE_SLOW_BURN | Word | Alchemy Statistics: Total lifetime casts counter for formula Slow Burn ($91:D800). |
+| 0x301c | ⚗️ FORMULA_USAGE_SPEED | Word | Alchemy Statistics: Total lifetime casts counter for formula Speed ($91:D800). |
+| 0x301e | ⚗️ FORMULA_USAGE_STING | Word | Alchemy Statistics: Total lifetime casts counter for formula Sting ($91:D800). |
+| 0x3020 | ⚗️ FORMULA_USAGE_STOP | Word | Alchemy Statistics: Total lifetime casts counter for formula Stop ($91:D800). |
+| 0x3022 | ⚗️ FORMULA_USAGE_SUPER_HEAL | Word | Alchemy Statistics: Total lifetime casts counter for formula Super Heal ($91:D800). |
 | 0x3364…0x3563 | ⚗️ ALCHEMY_ANIMATION_SLOTS | Byte×512 | 8 parallel animation slots (0x40 B each: +$00 PC, +$02 Bank, +$05 Timer, +$06 Frame, +$08 Attr, +$09 SpriteBank, +$0A SpriteTable, +$0E Lifetime, +$12 AnimID, +$26 Active, +$28 Source, +$2A Power, +$2E Target1, +$30 Target2) |
+| 0x3564 | ⚗️ PROJ_ALCHEMY_SLOTS_BASE | Byte×944 | Combat Engine: 8-slot Projectile Alchemy active array (stride $76=118 bytes; +$12 spell ID, +$26 active flag, +$28 src, +$2A power, +$2E target). |
 | 0x3abe | 📖 JOYPAD_CHORD_HISTORY | Byte | The joypad matcher's ring of recent button chords. 128 words, newest at `$3ABE + $3BBE`, older chords above it (the index counts down and wraps in 8 bits). A re |
 | 0x3bbe | 📖 JOYPAD_CHORD_INDEX | Byte | Offset of the newest chord in the joypad chord history. A byte offset into `$3ABE`, always even, moved down by 2 per new chord. `$3BBF` right after it is the te |
 | 0x3bbf | ⚗️ DIALOGUE_RING_CURSOR | Word | Cyclic message buffer index for active dialogue text box rendering. |
@@ -916,6 +1024,7 @@
 | 0x61a7 | ⚗️ MAP_TILE_PALETTES | Byte×224 | Tile family CGRAM palette shadow buffers (7 families × 32 bytes). |
 | 0x6289 | ⚙️ OAM_SLICE_DESCRIPTORS | Byte×28 | Hardware sprite OAM tile slice position and attribute descriptor array. |
 | 0x62a5 | ⚙️ TILE_ANIM_VRAM_OFFSETS | Byte×224 | Source VRAM tile offset table for animated tile family cycling. |
+| 0x6387 | ⚔️ PROJECTILE_SLOTS_BASE | Byte×352 | Combat Engine: 8-slot active physics projectile array (stride 44 bytes; +$06 sprite, +$10 active, +$14 X, +$16 Y, +$18 Z, +$1E life, +$26 behaviour, +$28 power). |
 | 0x72d1 | ⚙️ SPRITE_TILE_STAGING_BUF | Byte×1024 | Staging buffer for 4bpp sprite tile graphics unpacked dynamically before VRAM DMA upload (128 bytes per 16x16 tile). |
 | 0x7321 | ⚗️ LAVA_PALETTE_ROTATION | Byte×16 | Animated palette rotation buffer for bubbling molten lava surface glow. |
 | 0x7331 | ⚗️ CRYSTAL_PALETTE_CYCLE | Byte×16 | Animated palette cycling buffer for glowing crystalline minerals. |
