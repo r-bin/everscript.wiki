@@ -205,7 +205,36 @@
 | 0x03f9 | ⚙️ SUBWINDOW_CURSOR_STRIDE | Word | UI Subsystem: Sub-menu cursor navigation step stride ($0008, $8E:9EF0). |
 | 0x03fb | ⚙️ SUBWINDOW_OPTIONS_COUNT | Word | UI Subsystem: Sub-menu selectable options item count ($8E:9EF0). |
 | 0x0403 | ⚙️ SUBWINDOW_STR_TABLE_PTR | Word | UI Subsystem: Sub-menu localized menu string key table pointer ($1924, $8E:9EF0). |
+| 0x0407 | ⚙️ WINDOW_4_BORDER_TILE | Word | Window 4 custom border corner tile index and attribute word ($8C:AB82). |
+| 0x0421 | ⚙️ WINDOW_4_SCROLL_OFFSET_X | Word | Window 4 horizontal text blitter pixel scroll offset ($8D:801B). |
+| 0x0423 | ⚙️ WINDOW_4_SCROLL_OFFSET_Y | Word | Window 4 vertical text blitter pixel scroll offset ($8D:804B). |
+| 0x0433 | ⚙️ WINDOW_5_BORDER_TILE | Word | Window 5 custom border corner tile index and attribute word ($8C:AB85). |
+| 0x0435 | ⚙️ WINDOW_5_POS_X | Word | Window 5 screen tile column X origin coordinate ($8C:9E34). |
+| 0x0437 | ⚙️ WINDOW_5_POS_Y | Word | Window 5 screen tile row Y origin coordinate ($8C:A354). |
+| 0x0439 | ⚙️ WINDOW_5_WIDTH | Word | Window 5 width in 8x8 character tiles ($8C:9EB5). |
+| 0x043b | ⚙️ WINDOW_5_HEIGHT | Word | Window 5 height in 8x8 character tiles ($8C:9EB8). |
+| 0x043d | ⚙️ WINDOW_5_TEXT_PTR_LO | Word | Window 5 active text string token read pointer low word ($8C:A35B). |
+| 0x043f | ⚙️ WINDOW_5_TEXT_PTR_HI | Word | Window 5 active text string token read pointer high bank word ($8C:9E0E). |
+| 0x0441 | ⚙️ WINDOW_5_CURSOR_LINE | Word | Window 5 current typewriter text raster line index ($8C:A361). |
+| 0x0443 | ⚙️ WINDOW_5_CURSOR_COL | Word | Window 5 current typewriter text column character position ($8C:9E42). |
+| 0x0445 | ⚙️ WINDOW_5_FLAGS | Word | Window 5 display flags bitfield (active, bordered, scrolling, paging). |
+| 0x0447 | ⚙️ WINDOW_5_FONT_VRAM_BASE | Word | Window 5 font pattern base tile word offset in VRAM ($8C:9E46). |
+| 0x0449 | ⚙️ WINDOW_5_BG_TILE_ATTR | Word | Window 5 background fill tile pattern and palette attribute word ($8C:A370). |
+| 0x044f | ⚙️ WINDOW_5_LINE_PITCH | Word | Window 5 character buffer line pitch / stride in bytes. |
+| 0x0451 | ⚙️ WINDOW_5_VRAM_TILEMAP_DEST | Word | Window 5 hardware VRAM tilemap destination base address ($8C:9E06). |
+| 0x0453 | ⚙️ WINDOW_5_DISMISS_TIMER | Word | Window 5 auto-close delay countdown timer ticks. |
+| 0x0459 | ⚙️ WINDOW_6_POS_X | Word | Window 6 screen tile column X origin coordinate ($8C:A380). |
+| 0x045b | ⚙️ WINDOW_6_POS_Y | Word | Window 6 screen tile row Y origin coordinate ($8C:A384). |
+| 0x045d | ⚙️ WINDOW_6_WIDTH | Word | Window 6 width in 8x8 character tiles. |
+| 0x045f | ⚙️ WINDOW_6_HEIGHT | Word | Window 6 height in 8x8 character tiles. |
+| 0x0485 | ⚙️ WINDOW_7_POS_X | Word | Window 7 screen tile column X origin coordinate. |
+| 0x0487 | ⚙️ WINDOW_7_POS_Y | Word | Window 7 screen tile row Y origin coordinate. |
+| 0x0497 | ⚙️ WINDOW_7_FLAGS | Word | Window 7 display flags bitfield. |
+| 0x04b1 | ⚙️ WINDOW_8_POS_X | Word | Window 8 screen tile column X origin coordinate. |
+| 0x04b3 | ⚙️ WINDOW_8_POS_Y | Word | Window 8 screen tile row Y origin coordinate. |
+| 0x04c3 | ⚙️ WINDOW_8_FLAGS | Word | Window 8 display flags bitfield. |
 | 0x051d | ⚙️ HUD_BOY_STATUS_WIDGET | Byte×68 | HUD graphics descriptor for Boy status bar, HP meter gauge, and numeric digit tilemaps ($7E:051D..$7E:0560). |
+| 0x051f | ⚙️ COMBAT_DAMAGE_COLOR_CYCLE | Word | HUD damage counter flash color cycle timer ticks ($8F:8755). |
 | 0x0561 | ⚙️ HUD_DOG_STATUS_WIDGET | Byte×68 | HUD graphics descriptor for Dog status bar, HP meter gauge, and numeric digit tilemaps ($7E:0561..$7E:05A4). |
 | 0x05a7 | ⚙️ RING_MENU_CALLER_ACTOR | Word | Pointer to actor entity that opened active ring menu (Boy $7E:4E89 or Dog $7E:4F37). |
 | 0x05a9 | ⚙️ RING_MENU_STATUS_FLAGS | Word | Ring menu state and visibility bitflags (bit 15 $8000 set = ring menu active/open). |
@@ -256,6 +285,16 @@
 | 0x08ee | ⚙️ MENU_SFX_INDEX | Word | Sound effect cue ID triggered when cursor moves or option is selected in menu/choice box. |
 | 0x08f6 | ⚙️ CAMERA_MAX_ROOM_X | Word | Maximum allowed horizontal camera scroll limit based on active room metatile dimensions. |
 | 0x08f8 | ⚙️ CAMERA_MAX_ROOM_Y | Word | Maximum allowed vertical camera scroll limit based on active room metatile dimensions. |
+| 0x08fa | ⚙️ VIEWPORT_COLLISION_ROW_0 | Word×16 | Viewport metatile collision row 0 (16 words: solidity, ledge, stairs, elevation). |
+| 0x091a | ⚙️ VIEWPORT_COLLISION_ROW_1 | Word×16 | Viewport metatile collision row 1 (16 words: local terrain physics geometry). |
+| 0x093a | ⚙️ VIEWPORT_COLLISION_ROW_2 | Word×16 | Viewport metatile collision row 2 (16 words: local terrain physics geometry). |
+| 0x095a | ⚙️ VIEWPORT_COLLISION_ROW_3 | Word×16 | Viewport metatile collision row 3 (16 words: local terrain physics geometry). |
+| 0x097a | ⚙️ VIEWPORT_COLLISION_ROW_4 | Word×16 | Viewport metatile collision row 4 (16 words: local terrain physics geometry). |
+| 0x099a | ⚙️ VIEWPORT_COLLISION_ROW_5 | Word×16 | Viewport metatile collision row 5 (16 words: local terrain physics geometry). |
+| 0x09ba | ⚙️ VIEWPORT_COLLISION_ROW_6 | Word×16 | Viewport metatile collision row 6 (16 words: local terrain physics geometry). |
+| 0x09da | ⚙️ VIEWPORT_COLLISION_ROW_7 | Word×16 | Viewport metatile collision row 7 (16 words: local terrain physics geometry). |
+| 0x09fa | ⚙️ VIEWPORT_COLLISION_ROW_8 | Word×16 | Viewport metatile collision row 8 (16 words: local terrain physics geometry). |
+| 0x0a1a | ⚙️ VIEWPORT_COLLISION_ROW_9 | Word×6 | Viewport metatile collision row 9 end boundary descriptor ($7E:0A1A..$7E:0A25). |
 | 0x0a26 | ⚙️ BOY_STATS_BLOCK | Byte×74 | Persistent base stats, experience, equipment, and weapon levels structure for Boy character ($7E:0A26..$7E:0A6F). |
 | 0x0a29 | ⚙️ BOY_LEVEL | Word | Boy character current level (1..99). |
 | 0x0a2b | ⚙️ BOY_EXP_LOW | Word | Low 16 bits of Boy character accumulated experience points. |
@@ -503,6 +542,17 @@
 | 0x163e | ⚙️ BG_SEAM_DMA_DEST_1 | Word | PPU Subsystem: VRAM destination word address 1 for BG metatile seam DMA transfer ($80:82E4). |
 | 0x1640 | ⚙️ BG_SEAM_DMA_DEST_2 | Word | PPU Subsystem: VRAM destination word address 2 for BG metatile seam DMA transfer. |
 | 0x1642 | ⚙️ BG_SEAM_DMA_DEST_3 | Word | PPU Subsystem: VRAM destination word address 3 for BG metatile seam DMA transfer. |
+| 0x1644 | ⚙️ SPRITE_VRAM_DEST_SLOT_2 | Word | Dynamic sprite VRAM slot 2 destination word address ($80:82D6). |
+| 0x1646 | ⚙️ SPRITE_VRAM_DEST_SLOT_3 | Word | Dynamic sprite VRAM slot 3 destination word address ($80:82D6). |
+| 0x1648 | ⚙️ SPRITE_VRAM_DEST_SLOT_4 | Word | Dynamic sprite VRAM slot 4 destination word address ($80:9734). |
+| 0x164a | ⚙️ SPRITE_VRAM_DEST_SLOT_5 | Word | Dynamic sprite VRAM slot 5 destination word address ($80:9734). |
+| 0x164c | ⚙️ SPRITE_VRAM_DEST_SLOT_6 | Word | Dynamic sprite VRAM slot 6 destination word address ($80:82D6). |
+| 0x164e | ⚙️ SPRITE_VRAM_DEST_SLOT_7 | Word | Dynamic sprite VRAM slot 7 destination word address ($80:9734). |
+| 0x1650 | ⚙️ SPRITE_VRAM_DEST_SLOT_8 | Word | Dynamic sprite VRAM slot 8 destination word address ($80:9734). |
+| 0x1652 | ⚙️ SPRITE_VRAM_DEST_SLOT_9 | Word | Dynamic sprite VRAM slot 9 destination word address ($80:9734). |
+| 0x1654 | ⚙️ SPRITE_VRAM_DEST_SLOT_10 | Word | Dynamic sprite VRAM slot 10 destination word address ($80:9734). |
+| 0x1656 | ⚙️ SPRITE_VRAM_DEST_SLOT_11 | Word | Dynamic sprite VRAM slot 11 destination word address ($80:9734). |
+| 0x1658 | ⚙️ SPRITE_VRAM_DEST_SLOT_12 | Word | Dynamic sprite VRAM slot 12 destination word address ($80:901B). |
 | 0x2000 | ⚙️ AUDIO_CHAN_VOL_ATTEN_0 | Byte | Audio channel 0 master volume attenuation factor ($0F..$FF initialized by $8C:9DEE). |
 | 0x2001 | ⚙️ AUDIO_CHAN_VOL_ATTEN_1 | Byte | Audio channel 1 master volume attenuation factor ($1F..$FF). |
 | 0x2002 | ⚙️ AUDIO_CHAN_VOL_ATTEN_2 | Byte | Audio channel 2 master volume attenuation factor ($2F..$FF). |
@@ -1058,6 +1108,16 @@
 | 0x3022 | ⚗️ FORMULA_USAGE_SUPER_HEAL | Word | Alchemy Statistics: Total lifetime casts counter for formula Super Heal ($91:D800). |
 | 0x3364…0x3563 | ⚗️ ALCHEMY_ANIMATION_SLOTS | Byte×512 | 8 parallel animation slots (0x40 B each: +$00 PC, +$02 Bank, +$05 Timer, +$06 Frame, +$08 Attr, +$09 SpriteBank, +$0A SpriteTable, +$0E Lifetime, +$12 AnimID, +$26 Active, +$28 Source, +$2A Power, +$2E Target1, +$30 Target2) |
 | 0x3564 | ⚗️ PROJ_ALCHEMY_SLOTS_BASE | Byte×944 | Combat Engine: 8-slot Projectile Alchemy active array (stride $76=118 bytes; +$12 spell ID, +$26 active flag, +$28 src, +$2A power, +$2E target). |
+| 0x3578 | ⚙️ PARTICLE_SLOT_0_ACTIVE | Word | Particle / projectile animation slot 0 active execution flag (+0x14 in $7E:3564, reset in $91:97AF). |
+| 0x35ee | ⚙️ PARTICLE_SLOT_1_ACTIVE | Word | Particle / projectile animation slot 1 active execution flag (+0x14 in $7E:35DA, reset in $91:97AF). |
+| 0x3664 | ⚙️ PARTICLE_SLOT_2_ACTIVE | Word | Particle / projectile animation slot 2 active execution flag (+0x14 in $7E:3650, reset in $91:97AF). |
+| 0x36da | ⚙️ PARTICLE_SLOT_3_ACTIVE | Word | Particle / projectile animation slot 3 active execution flag (+0x14 in $7E:36C6, reset in $91:97AF). |
+| 0x3750 | ⚙️ PARTICLE_SLOT_4_ACTIVE | Word | Particle / projectile animation slot 4 active execution flag (+0x14 in $7E:373C, reset in $91:97AF). |
+| 0x37c6 | ⚙️ PARTICLE_SLOT_5_ACTIVE | Word | Particle / projectile animation slot 5 active execution flag (+0x14 in $7E:37B2, reset in $91:97AF). |
+| 0x383c | ⚙️ PARTICLE_SLOT_6_ACTIVE | Word | Particle / projectile animation slot 6 active execution flag (+0x14 in $7E:3828, reset in $91:97AF). |
+| 0x38b2 | ⚙️ PARTICLE_SLOT_7_ACTIVE | Word | Particle / projectile animation slot 7 active execution flag (+0x14 in $7E:389E, reset in $91:97AF). |
+| 0x3a3e | ⚙️ DAMAGE_POPUP_BOY_NODE | Byte×64 | Player 1 (Boy) floating combat damage numbers & status popup node (stride 64 bytes: screen X, Y, value, lifetime ticks). |
+| 0x3a7e | ⚙️ DAMAGE_POPUP_DOG_NODE | Byte×64 | Player 2 (Dog) floating combat damage numbers & status popup node (stride 64 bytes: screen X, Y, value, lifetime ticks). |
 | 0x3abe | 📖 JOYPAD_CHORD_HISTORY | Byte | The joypad matcher's ring of recent button chords. 128 words, newest at `$3ABE + $3BBE`, older chords above it (the index counts down and wraps in 8 bits). A re |
 | 0x3bbe | 📖 JOYPAD_CHORD_INDEX | Byte | Offset of the newest chord in the joypad chord history. A byte offset into `$3ABE`, always even, moved down by 2 per new chord. `$3BBF` right after it is the te |
 | 0x3bbf | ⚗️ DIALOGUE_RING_CURSOR | Word | Cyclic message buffer index for active dialogue text box rendering. |
@@ -1190,3 +1250,6 @@
 | 0xc300 | ⚙️ ROOM_PALETTE_TABLE | Byte×1280 | Room tile palette index association table. |
 | 0xc800 | ⚗️ SHADOW_TILEMAP_BUF | Byte×512 | Staging buffer for HUD and text box background layer tilemap updates. |
 | 0xd81e | ⚗️ DIALOGUE_ASCII_BUFFER | Byte×10210 | Dialogue box decoded ASCII text string rasterization buffer. |
+| 0x7f0000 | ⚙️ ROOM_METATILE_GRID | Byte×8873 | Decompressed 16-bit room metatile index grid in Bank $7F ($7F:0000..$7F:22A8) populated by func_CC988D from ROM. |
+| 0x7fa000 | ⚙️ VIEWPORT_TILEMAP_COMPOSITE | Byte×674 | Active viewport screen tilemap composite staging buffer in Bank $7F ($7F:A000..$7F:A2A1). |
+| 0x7fc844 | ⚙️ HUD_TEXTBOX_TILEMAP_STAGING | Byte×1593 | Staging buffer in Bank $7F ($7F:C844..$7F:CE7C) for HUD and dialogue text box tilemap transfers. |
