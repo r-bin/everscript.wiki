@@ -507,7 +507,42 @@
 | 0x12ed | ⚙️ CGRAM_QUEUE_SLOT_13 | Byte×7 | Partial CGRAM DMA slot 13 descriptor (7 bytes: src offset, bank, CGRAM dest, count). |
 | 0x12f4 | ⚙️ CGRAM_QUEUE_SLOT_14 | Byte×7 | Partial CGRAM DMA slot 14 descriptor (7 bytes: src offset, bank, CGRAM dest, count). |
 | 0x12fb | ⚙️ CGRAM_QUEUE_SLOT_15 | Byte×7 | Partial CGRAM DMA slot 15 descriptor (7 bytes: src offset, bank, CGRAM dest, count). |
+| 0x1302 | ⚙️ CGRAM_QUEUE_SLOT_16 | Byte×7 | Partial CGRAM DMA slot 16 descriptor (7 bytes: src offset, bank, CGRAM dest, count). |
+| 0x1309 | ⚙️ CGRAM_QUEUE_SLOT_17 | Byte×7 | Partial CGRAM DMA slot 17 descriptor (7 bytes: src offset, bank, CGRAM dest, count). |
+| 0x1310 | ⚙️ CGRAM_QUEUE_SLOT_18 | Byte×7 | Partial CGRAM DMA slot 18 descriptor (7 bytes: src offset, bank, CGRAM dest, count). |
+| 0x1317 | ⚙️ CGRAM_QUEUE_SLOT_19 | Byte×7 | Partial CGRAM DMA slot 19 descriptor (7 bytes: src offset, bank, CGRAM dest, count). |
+| 0x131e | ⚙️ CGRAM_QUEUE_SLOT_20 | Byte×7 | Partial CGRAM DMA slot 20 descriptor (7 bytes: src offset, bank, CGRAM dest, count). |
+| 0x1325 | ⚙️ CGRAM_QUEUE_SLOT_21 | Byte×7 | Partial CGRAM DMA slot 21 descriptor (7 bytes: src offset, bank, CGRAM dest, count). |
+| 0x132c | ⚙️ CGRAM_QUEUE_SLOT_22 | Byte×7 | Partial CGRAM DMA slot 22 descriptor (7 bytes: src offset, bank, CGRAM dest, count). |
+| 0x1333 | ⚙️ CGRAM_QUEUE_SLOT_23 | Byte×7 | Partial CGRAM DMA slot 23 descriptor (7 bytes: src offset, bank, CGRAM dest, count). |
+| 0x133a | ⚙️ CGRAM_QUEUE_SLOT_24 | Byte×7 | Partial CGRAM DMA slot 24 descriptor (7 bytes: src offset, bank, CGRAM dest, count). |
+| 0x1341 | ⚙️ CGRAM_QUEUE_SLOT_25 | Byte×7 | Partial CGRAM DMA slot 25 descriptor (7 bytes: src offset, bank, CGRAM dest, count). |
+| 0x1348 | ⚙️ CGRAM_QUEUE_SLOT_26 | Byte×7 | Partial CGRAM DMA slot 26 descriptor (7 bytes: src offset, bank, CGRAM dest, count). |
+| 0x134f | ⚙️ CGRAM_QUEUE_SLOT_27 | Byte×7 | Partial CGRAM DMA slot 27 descriptor (7 bytes: src offset, bank, CGRAM dest, count). |
+| 0x1356 | ⚙️ CGRAM_QUEUE_SLOT_28 | Byte×7 | Partial CGRAM DMA slot 28 descriptor (7 bytes: src offset, bank, CGRAM dest, count). |
+| 0x135d | ⚙️ CGRAM_QUEUE_SLOT_29 | Byte×7 | Partial CGRAM DMA slot 29 descriptor (7 bytes: src offset, bank, CGRAM dest, count). |
+| 0x1364 | ⚙️ CGRAM_QUEUE_SLOT_30 | Byte×7 | Partial CGRAM DMA slot 30 descriptor (7 bytes: src offset, bank, CGRAM dest, count). |
+| 0x136b | ⚙️ CGRAM_QUEUE_SLOT_31 | Byte×7 | Partial CGRAM DMA slot 31 descriptor (7 bytes: src offset, bank, CGRAM dest, count). |
+| 0x1378 | ⚙️ ANIM_TILE_CHAN_0_BASE | Word | Animated background tile channel 0 base pattern VRAM destination word ($90:D5CF). |
+| 0x137a | ⚙️ ANIM_TILE_CHAN_1_BASE | Word | Animated background tile channel 1 base pattern VRAM destination word. |
+| 0x137c | ⚙️ ANIM_TILE_CHAN_2_BASE | Word | Animated background tile channel 2 base pattern VRAM destination word. |
+| 0x1398 | ⚙️ ANIM_TILE_CHAN_0_FRAME | Byte | Animated background tile channel 0 current sequence frame index ($90:D59E). |
+| 0x1399 | ⚙️ ANIM_TILE_CHAN_1_FRAME | Byte | Animated background tile channel 1 current sequence frame index. |
+| 0x139a | ⚙️ ANIM_TILE_CHAN_2_FRAME | Byte | Animated background tile channel 2 current sequence frame index. |
+| 0x139b | ⚙️ ANIM_TILE_CHAN_3_FRAME | Byte | Animated background tile channel 3 current sequence frame index. |
+| 0x13b8 | ⚙️ ANIM_TILE_CHAN_0_TOTAL | Byte | Animated background tile channel 0 total frames in animation cycle ($90:D5AC). |
+| 0x13b9 | ⚙️ ANIM_TILE_CHAN_1_TOTAL | Byte | Animated background tile channel 1 total frames in animation cycle. |
+| 0x13ba | ⚙️ ANIM_TILE_CHAN_2_TOTAL | Byte | Animated background tile channel 2 total frames in animation cycle. |
+| 0x13bb | ⚙️ ANIM_TILE_CHAN_3_TOTAL | Byte | Animated background tile channel 3 total frames in animation cycle. |
 | 0x13d2 | ⚗️ TILE_ANIM_BUFFERS | Byte×30 | Intermediate staging buffers for animated tile family graphics. |
+| 0x13d8 | ⚙️ ANIM_TILE_CHAN_0_SPEED | Byte | Animated background tile channel 0 frame delay interval ticks ($90:D596). |
+| 0x13d9 | ⚙️ ANIM_TILE_CHAN_1_SPEED | Byte | Animated background tile channel 1 frame delay interval ticks. |
+| 0x13da | ⚙️ ANIM_TILE_CHAN_2_SPEED | Byte | Animated background tile channel 2 frame delay interval ticks. |
+| 0x13db | ⚙️ ANIM_TILE_CHAN_3_SPEED | Byte | Animated background tile channel 3 frame delay interval ticks. |
+| 0x13f8 | ⚙️ ANIM_TILE_CHAN_0_TIMER | Byte | Animated background tile channel 0 countdown timer ticks until next frame transition ($90:D58C). |
+| 0x13f9 | ⚙️ ANIM_TILE_CHAN_1_TIMER | Byte | Animated background tile channel 1 countdown timer ticks until next frame transition. |
+| 0x13fa | ⚙️ ANIM_TILE_CHAN_2_TIMER | Byte | Animated background tile channel 2 countdown timer ticks until next frame transition. |
+| 0x13fb | ⚙️ ANIM_TILE_CHAN_3_TIMER | Byte | Animated background tile channel 3 countdown timer ticks until next frame transition. |
 | 0x1432 | ⚙️ ANIM_FRAME_HOLD_TIMER | Word | Remaining frame duration before advancing to next animated tile phase. |
 | 0x1434 | ⚙️ PENDING_TALK_TARGET_PTR | Word | Pointer to NPC actor entity currently being spoken to or interacted with ($FFFF = none). |
 | 0x143a | ⚙️ CAMERA_SECONDARY_ACTOR_PTR | Word | Pointer to secondary actor entity considered for camera framing (Dog at $7E:4F37). |
@@ -515,6 +550,13 @@
 | 0x143f | ⚙️ DOG_SPRITE_ANIM_BANK | Byte | Companion Mechanics: High byte / ROM bank of current Dog sprite animation record. |
 | 0x1443 | ⚙️ DOG_PORTRAIT_TILE_OFFSET | Word | UI Mechanics: Dog HUD portrait sprite VRAM tile offset ($8F:9471). |
 | 0x1445 | ⚙️ DOG_PORTRAIT_VRAM_TARGET | Word | UI Mechanics: Dog HUD portrait VRAM destination word address ($8F:9471). |
+| 0x1447 | ⚙️ DOG_FORM_BASE_MAGIC_DEF | Word | Active dog breed base magic defense stat ($8F:94F0). |
+| 0x1449 | ⚙️ DOG_FORM_BASE_EVADE | Word | Active dog breed base evasion percentage stat ($8F:94F7). |
+| 0x144b | ⚙️ DOG_FORM_BASE_HIT_RATE | Word | Active dog breed base accuracy / hit rate stat ($8F:94FE). |
+| 0x144d | ⚙️ DOG_FORM_SCENT_RADIUS | Word | Active dog breed ingredient sniffing radius / detection range in pixels ($8F:9505). |
+| 0x1459 | ⚙️ DOG_AI_TARGET_DISTANCE | Word | Euclidean distance word between Dog companion and active combat target ($8F:DCD0). |
+| 0x1460 | ⚙️ DOG_SNIFF_TARGET_X | Word | World X coordinate of hidden ingredient / sniff spot currently alerted by Dog ($8F:822A). |
+| 0x1462 | ⚙️ DOG_SNIFF_TARGET_Y | Word | World Y coordinate of hidden ingredient / sniff spot currently alerted by Dog ($8F:8231). |
 | 0x1518 | ⚗️ HDMA_ACTIVE_BANK_PTR | Word | Pointer to active double-buffer table feeding HDMA channel tables. |
 | 0x151a | ⚗️ HDMA_BUFFER_A | Byte×36 | HDMA scanline table double-buffer Bank A (color gradients / perspective lines). |
 | 0x153e | ⚗️ HDMA_BUFFER_B | Byte×36 | HDMA scanline table double-buffer Bank B (color gradients / perspective lines). |
@@ -1139,6 +1181,20 @@
 | 0x3c6b | ⚙️ COMPANION_TARGET_Y_LATCH | Word | Latched goal Y position during companion pathfinding route execution. |
 | 0x3c6d | ⚙️ COMPANION_TARGET_ACTOR_PTR | Word | Pointer to entity record companion is actively following (points to Boy at $7E:4E89). |
 | 0x3c6f | ⚙️ COMPANION_AI_STATE | Word | Companion Dog AI behavior state enum (0 = Idle, 1 = Follow Boy, 2 = Sniffing alchemy, 3 = Obstacle evasion, 4 = Combat attack, 5 = Returning, 6 = Stuck retry). |
+| 0x3c71 | ⚙️ BOSS_SEGMENT_TARGET_X | Word | Target world X coordinate for tracking boss limb / satellite entity ($8C:D253). |
+| 0x3c73 | ⚙️ BOSS_SEGMENT_TARGET_Y | Word | Target world Y coordinate for tracking boss limb / satellite entity ($8C:D25D). |
+| 0x3c75 | ⚙️ BOSS_SEGMENT_OFFSET_X | Word | Horizontal joint attachment offset X from parent boss body ($8F:9C41). |
+| 0x3c77 | ⚙️ BOSS_SEGMENT_OFFSET_Y | Word | Vertical joint attachment offset Y from parent boss body ($8F:9C46). |
+| 0x3c7b | ⚙️ BOSS_SEGMENT_SLOT_2 | Byte×89 | Boss child segment slot 2 descriptor (89 bytes: joint offset, angle, limb anim state). |
+| 0x3cab | ⚙️ BOSS_SEGMENT_LIMB_ANGLE | Word | Rotational articulation angle index for connected boss limb ($8F:A732). |
+| 0x3cac | ⚙️ BOSS_SEGMENT_ANIM_FRAME | Byte | Current sprite animation sequence frame index for boss child segment ($8F:A73A). |
+| 0x3cad | ⚙️ BOSS_SEGMENT_FLASH_TIMER | Byte | Hit flash color inversion timer ticks for multipart boss limb ($8F:A7C8). |
+| 0x3cae | ⚙️ BOSS_SEGMENT_COLLISION_BOX | Word | Hitbox / hurtbox boundary dimension flags for child segment ($8F:9958). |
+| 0x3cd4 | ⚙️ BOSS_SEGMENT_SLOT_3 | Byte×89 | Boss child segment slot 3 descriptor (89 bytes: free link, joint offsets, parent ptr). |
+| 0x3d1d | ⚙️ BOSS_SEGMENT_3_STATUS | Word | Boss segment 3 active status flags / limb damage accumulator. |
+| 0x3d1f | ⚙️ BOSS_SEGMENT_3_PARENT_PTR | Word | Boss segment 3 pointer referencing primary parent boss entity slot. |
+| 0x3d2d | ⚙️ BOSS_SEGMENT_SLOT_4 | Byte×89 | Boss child segment slot 4 descriptor (89 bytes: free link, joint offsets, parent ptr). |
+| 0x3d86 | ⚙️ BOSS_SEGMENT_SLOT_5 | Byte×89 | Boss child segment slot 5 descriptor (89 bytes: free link, joint offsets, parent ptr). |
 | 0x3ddf | ⚙️ ACTIVE_ENTITY_HEAD | Word | Head pointer of linked list chaining all active entities in current room. |
 | 0x3de5 | ⚙️ ENTITY_SLOTS_POOL | Byte×4260 | Actor entity pool (30 slots × 142 bytes); stores positions, animations, stats, and state. |
 | 0x3e73 | 👾 ENTITY_SLOT_01_BASE | struct EntitySlot | Entity Pool: Actor entity slot 1 base (142 bytes). |
