@@ -95,11 +95,16 @@
 | 0x005b | ⚙️ CAMERA_FINAL_Y | Word | Final shaken camera vertical scroll coordinate in pixels (written to PPU BG1VOFS). |
 | 0x0070 | ⚙️ DP_SCRATCH_70 | Word | Direct page scratch pointer; used by decompression and script string decoders. |
 | 0x0072 | ⚙️ HDMA_ENABLE_MASK | Byte | Restored into $420C by NMI handler at scanline 225 to enable Mode 7 perspective or HDMA color gradients. |
+| 0x007e | ⚙️ SCRIPT_CURRENT_THREAD_PTR | Word | Pointer to currently executing ScriptSlot in active script VM thread queue ($7E:28FC..$7E:2F28). |
+| 0x0080 | ⚙️ SCRIPT_CALL_STACK_PTR | Word | Call stack pointer for nested script subroutines (gosub). |
+| 0x0082 | ⚙️ SCRIPT_PC_FAR_PTR | Far Pointer | Active 24-bit instruction pointer ($82..$84) consumed by script_vm_opcode_dispatch ($8C:D09C). |
+| 0x0086 | ⚙️ SCRIPT_VM_FREEZE_GATE | Byte | Global script thread execution freeze flag (non-zero pauses script VM processing). |
 | 0x00bf | ⚙️ CAMERA_BASE_X | Word | Base room viewport top-left world X coordinate before screen shake displacement. |
 | 0x00c1 | ⚙️ CAMERA_BASE_Y | Word | Base room viewport top-left world Y coordinate before screen shake displacement. |
 | 0x00c3 | ⚙️ SCREEN_SHAKING | Word [SRAM] | Game script variable: SCREEN SHAKING |
 | 0x00c5 | 🎥 SHAKE_OFFSET_X | Word | Horizontal camera displacement offset applied during active screen shaking. |
 | 0x00c7 | 🎥 SHAKE_OFFSET_Y | Word | Vertical camera displacement offset applied during active screen shaking. |
+| 0x00c9 | ⚙️ SCREEN_SHAKE_INTENSITY | Word | Intensity scaling factor applied to screen shake random displacement. |
 | 0x00cb | ⚗️ DMA_QUEUE_INDEX | Byte | Index offset into frame VRAM upload buffer; reset to 0 by $80:8F8C at start of each frame. |
 | 0x00cd | ⚙️ DP_VRAM_TILE_QUEUE_CURSOR | Byte | Cursor offset into deferred VRAM tile pattern DMA upload queue ($7E:163C). |
 | 0x00d1 | ⚙️ DP_TILE_GRAPHIC_STAGING_PTR | Word | Cursor offset into dynamic sprite tile graphic staging buffer ($7E:72D1, 128 bytes per tile). |
@@ -280,7 +285,10 @@
 | 0x0ea0 | ⚙️ DAMAGE_RESULT_REG | Word | Calculated damage output value produced by combat math routines. |
 | 0x0ea2 | ? | Word | Paired with $0eac; written by opcode 0x3f (NPC script setup); "set in lots of places" |
 | 0x0eac | ? | Word | Paired with $0ea2; holds NPC script addresses; written by opcode 0x3f |
+| 0x0eae | ⚙️ PENDING_MAP_EVENT_0 | Word | Queued map event script ID pending trigger execution ($FFFF = none). |
+| 0x0eb0 | ⚙️ PENDING_MAP_EVENT_1 | Word | Secondary queued map event script ID ($FFFF = none). |
 | 0x0eb2 | 🐶 DOG_CURRENT_HP | Word [SRAM] | Dog companion current health points. |
+| 0x0eb4 | ⚙️ PENDING_SWITCH_SCRIPT_SECONDARY | Word | Secondary pending character Select switch event script ID ($FFFF = none). |
 | 0x0ebe | ⚙️ RING_16_CURSOR_0EBE | Word | Cursor of a 16-byte-record ring at $5DC3-$6183. Moves on by 16 bytes per record; what the records are is not known. |
 | 0x0ec0 | ⚗️ DEFERRED_SPAWN_BUF | Byte×32 | Buffer storing entity spawn parameters queued during map transitions. |
 | 0x0ec2 | ⚙️ POINTER_NEXT_PROJECTILE_SLOT | Word |  |
@@ -296,6 +304,7 @@
 | 0x0f84 | 📖 MAP_HEADER_FLAGS | Word | Bitmask flags loaded from map header (layering, Mode 7, weather). |
 | 0x0f86 | 📖 MAP_LOADED_FLAG | Byte | Set to 1 after room tilemaps, collision, and palettes are fully decompressed. |
 | 0x0f8a | ⚙️ LOADED_PALETTE_TAG | Word | Identifier of currently loaded map palette family. |
+| 0x0fac | ⚙️ ROOM_PALETTE_GROUP_ID | Word | Active room palette group index (initialized to $11 by reset_per_room_state). |
 | 0x0fb0 | ⚙️ TERRAIN_MUT_ACTIVE | Byte | Set non-zero when animated terrain tile mutations are active. |
 | 0x0fb2 | ⚙️ STATUS_COUNT | Byte | Number of active status effects on party |
 | 0x0fb4 | 📖 CELL_COLLISION_FLAGS | Byte×12 | Current 16x16 metatile cell collision properties and impassable edges. |
@@ -308,6 +317,7 @@
 | 0x1032 | ⚙️ GRASS_PACKED_COORDS | Byte×48 | Packed world coordinates (X, Y) for cut grass tile locations. |
 | 0x106c | ⚙️ ACTIVE_ANIM_CHANNELS | Word | Count of actively cycling animated tile channels on current map. |
 | 0x106e | ⚙️ ANIM_TILE_VRAM_BASE | Word | Destination base address in VRAM where animated tiles are DMA-streamed. |
+| 0x1076 | ⚙️ ROOM_FADE_FRAME_COUNT | Word | Duration in frames of room transition screen brightness fade (default 6 frames). |
 | 0x107e | ⚙️ TERRAIN_FRAME_INDICES | Byte×80 | Current animation frame indices for 80 terrain mutation channel slots. |
 | 0x10ce | ⚙️ TERRAIN_THRESHOLDS | Byte×80 | Frame threshold limits for 80 terrain mutation channel slots. |
 | 0x111e | ⚙️ TERRAIN_COUNTDOWNS | Byte×80 | Cycle countdown delay timers for 80 terrain mutation channel slots. |
@@ -327,10 +337,12 @@
 | 0x1292 | ⚙️ CGRAM_DMA_QUEUE_ENTRIES | Byte×224 | Deferred CGRAM DMA queue buffer (32 slots * 7 bytes: source pointer $26..$28, dest word offset $2E, size $12). |
 | 0x13d2 | ⚗️ TILE_ANIM_BUFFERS | Byte×30 | Intermediate staging buffers for animated tile family graphics. |
 | 0x1432 | ⚙️ ANIM_FRAME_HOLD_TIMER | Word | Remaining frame duration before advancing to next animated tile phase. |
+| 0x1434 | ⚙️ PENDING_TALK_TARGET_PTR | Word | Pointer to NPC actor entity currently being spoken to or interacted with ($FFFF = none). |
 | 0x143a | ⚙️ CAMERA_SECONDARY_ACTOR_PTR | Word | Pointer to secondary actor entity considered for camera framing (Dog at $7E:4F37). |
 | 0x1518 | ⚗️ HDMA_ACTIVE_BANK_PTR | Word | Pointer to active double-buffer table feeding HDMA channel tables. |
 | 0x151a | ⚗️ HDMA_BUFFER_A | Byte×36 | HDMA scanline table double-buffer Bank A (color gradients / perspective lines). |
 | 0x153e | ⚗️ HDMA_BUFFER_B | Byte×36 | HDMA scanline table double-buffer Bank B (color gradients / perspective lines). |
+| 0x15cc | ⚙️ DYNAMIC_COLLISION_OVERRIDE_COUNT | Word | Number of active dynamic collision grid metatile overrides in current room. |
 | 0x15d2 | 🎵 AUDIO_MUTING_FLAG | Byte | Set non-zero to silence background music during dramatic cutscenes. |
 | 0x15d6 | 🎥 APU_COMM_STATUS | Byte | Handshake status register for SPC700 data transfer synchronization. |
 | 0x163c | ⚙️ VRAM_TILE_DMA_QUEUE | Byte×64 | Deferred VRAM tile pattern DMA upload request queue; processed during VBlank. |
@@ -625,8 +637,8 @@
 | 0x23d5 | NEXT_DAMAGE_NO_KNOCKBACK | Word [SRAM] |  |
 | 0x23d7 | UNKNOWN_2 | Word [SRAM] | Used in: sterling grab, reactor room (1=?) |
 | 0x23d9 | UNKNOWN_ETERNAL_DUST_DROP_PROPERTY | Word [SRAM] | Boss rush |
-| 0x23db | Z_AFTER_TELEPORT | Word [SRAM] |  |
-| 0x23dd | ⚙️ ENEMY_SPAWNER_UNKNOWN_2 | Word [SRAM] | Mostly 0x0000 and 0xffff, once 0x0064 |
+| 0x23db | ⚙️ QUEUED_ROOM_EXIT_TRIGGER_0 | Word | ID of door or boundary exit trigger tripped by player ($FFFF = none). |
+| 0x23dd | ⚙️ QUEUED_ROOM_EXIT_TRIGGER_1 | Word | Secondary queued room transition exit trigger ID ($FFFF = none). |
 | 0x23e9 | ⚙️ CAMERA_ROOM_BOUND_LEFT | Word | Left boundary clamp limit (pixels) for active room camera. |
 | 0x23eb | ⚙️ CAMERA_ROOM_BOUND_TOP | Word | Top boundary clamp limit (pixels) for active room camera. |
 | 0x23ed | ⚙️ CAMERA_ROOM_BOUND_RIGHT | Word | Right boundary clamp limit (pixels) for active room camera. |
@@ -652,12 +664,12 @@
 | 0x242d | ⚙️ CAMERA_SCRIPTED_TARGET_Y | Word | Forced scripted camera focus target Y coordinate (-1 = follow player). |
 | 0x242f | ⚙️ CAMERA_PAN_VELOCITY | Word | Transition panning speed between scripted camera targets. |
 | 0x2433 | ⚙️ ENEMY_SPAWNER_QUANTITY | Word [SRAM] |  |
-| 0x2435 | 🎥 SHAKE_DECAY_RATE | Word | Attenuation decay rate reducing screen shake intensity each frame. |
+| 0x2435 | ⚙️ ROOM_AMBIENT_LIGHT_LEVEL | Word | Ambient light/shade color tint parameter applied to room palette (default $15). |
 | 0x2437 | ⚙️ MAP_PALETTE | Word [SRAM] | thraxx (0=orange, 7=white); waterfall (7=normal, 0=?); ivor/ebon (7=ebon/ivor, 4=?); greenhouse (6=dark?); storage (7=dark?) |
 | 0x243d | ⚗️ BUFF_REQUEST_1 | Word | Queued alchemy formula stat buff application register 1. |
 | 0x243f | ⚗️ BUFF_REQUEST_2 | Word | Queued alchemy formula stat buff application register 2. |
-| 0x2441 | GAIN_WEAPON | Byte [SRAM] | Queued weapon swap command register. |
-| 0x2443 | DOG_WRITE | Byte [SRAM] | Character ID (e.g. 0x02 = wolf) |
+| 0x2441 | ⚙️ ROOM_TILESET_GRAPHIC_BANK | Word | ROM graphic bank containing compressed 16x16 metatile graphics for current room. |
+| 0x2443 | ⚙️ ROOM_METATILE_DESCRIPTOR_PTR | Word | Pointer to room metatile layout descriptor table in ROM. |
 | 0x2445 | ALCHEMY_REWARD_PRESELECTION | Word [SRAM] | Game script variable: PRESELECT ALCHEMY |
 | 0x2449 | ⚙️ SAVE_SPOT_ID | Word [SRAM] | 0x0016 = Omnitopia Shops healing station [0x54]; 0x001b = Junkyard energy core [0x49]; written before save sub call |
 | 0x244f | 📖 Prophet prediction index [0x0a] | Word [SRAM] | Current fortune state: 0=idle; 3–9=escalating predictions; reset after timer expires |
@@ -706,8 +718,27 @@
 | 0x2837 | ⚙️ Bridge trap 2nd-hit flag OBJ 23 [0x28] (0x01)<br>⚙️ Bridge trap 2nd-hit flag OBJ 24 [0x28] (0x02)<br>⚙️ Bridge trap 2nd-hit flag OBJ 25 [0x28] (0x04)<br>? OBJ 26-31 2nd-hit bits (0x08/0x10/0x20/0x40/0x80) | Byte [RAM] | Session-local; same pattern as `$2836`; 0x08–0x80 extrapolated for OBJs 26–30 (unconfirmed) |
 | 0x2838 | ⚙️ Fall-sub re-entry guard [0x28] (0x02)<br>⚙️ Dog-close active [0x28] (0x04)<br>⚙️ Camera wide-view activated [0x28] (0x10) | Byte [RAM] | Session-local — 0x02: prevents double-trigger of big fall sub (set on fall entry, cleared in OBJ reset); 0x04: dog proximity flag for bridge section dog-close tiles; 0x10: one-time camera wide-view trigger |
 | 0x2839…×0x28fb | General-purpose RAM | Byte×195 | Examples: entity slots, attack slots, dark forest layout; `$2856` = crater guard dialogue toggle [0x08] (session-local) |
-| 0x28fc | ⚙️ SCRIPT_SLOTS | Byte | Script slots — 20 × 0x4F bytes. \ |
-| 0x2f28 | ⚙️ SCRIPT_RUN_LIST | Byte | Script run list — slots in run order, zero-terminated. One word per running thread: the slot of the script that runs next for it (a callee replaces its caller i |
+| 0x28fc | ⚙️ SCRIPT_SLOT_00 | Byte×79 | Script VM execution thread slot 0 (primary room enter / cutscene script thread, stride 79 bytes). |
+| 0x294b | ⚙️ SCRIPT_SLOT_01 | Byte×79 | Script VM execution thread slot 1 (stride 79 bytes). |
+| 0x299a | ⚙️ SCRIPT_SLOT_02 | Byte×79 | Script VM execution thread slot 2 (stride 79 bytes). |
+| 0x29e9 | ⚙️ SCRIPT_SLOT_03 | Byte×79 | Script VM execution thread slot 3 (stride 79 bytes). |
+| 0x2a38 | ⚙️ SCRIPT_SLOT_04 | Byte×79 | Script VM execution thread slot 4 (stride 79 bytes). |
+| 0x2a87 | ⚙️ SCRIPT_SLOT_05 | Byte×79 | Script VM execution thread slot 5 (stride 79 bytes). |
+| 0x2ad6 | ⚙️ SCRIPT_SLOT_06 | Byte×79 | Script VM execution thread slot 6 (stride 79 bytes). |
+| 0x2b25 | ⚙️ SCRIPT_SLOT_07 | Byte×79 | Script VM execution thread slot 7 (stride 79 bytes). |
+| 0x2b74 | ⚙️ SCRIPT_SLOT_08 | Byte×79 | Script VM execution thread slot 8 (stride 79 bytes). |
+| 0x2bc3 | ⚙️ SCRIPT_SLOT_09 | Byte×79 | Script VM execution thread slot 9 (stride 79 bytes). |
+| 0x2c12 | ⚙️ SCRIPT_SLOT_10 | Byte×79 | Script VM execution thread slot 10 (stride 79 bytes). |
+| 0x2c61 | ⚙️ SCRIPT_SLOT_11 | Byte×79 | Script VM execution thread slot 11 (stride 79 bytes). |
+| 0x2cb0 | ⚙️ SCRIPT_SLOT_12 | Byte×79 | Script VM execution thread slot 12 (stride 79 bytes). |
+| 0x2cff | ⚙️ SCRIPT_SLOT_13 | Byte×79 | Script VM execution thread slot 13 (stride 79 bytes). |
+| 0x2d4e | ⚙️ SCRIPT_SLOT_14 | Byte×79 | Script VM execution thread slot 14 (stride 79 bytes). |
+| 0x2d9d | ⚙️ SCRIPT_SLOT_15 | Byte×79 | Script VM execution thread slot 15 (stride 79 bytes). |
+| 0x2dec | ⚙️ SCRIPT_SLOT_16 | Byte×79 | Script VM execution thread slot 16 (stride 79 bytes). |
+| 0x2e3b | ⚙️ SCRIPT_SLOT_17 | Byte×79 | Script VM execution thread slot 17 (stride 79 bytes). |
+| 0x2e8a | ⚙️ SCRIPT_SLOT_18 | Byte×79 | Script VM execution thread slot 18 (stride 79 bytes). |
+| 0x2ed9 | ⚙️ SCRIPT_SLOT_19 | Byte×79 | Script VM execution thread slot 19 (stride 79 bytes). |
+| 0x2f28 | ⚙️ SCRIPT_SLOT_QUEUE_TAIL | Word | End sentinel and boundary limit pointer of Script VM thread pool ($7E:28FC..$7E:2F28). |
 | 0x2f52 | ⚗️ LEVEL_LOW_ACID_RAIN | Word [SRAM] |  |
 | 0x2f54 | ⚗️ LEVEL_LOW_ATLAS | Word [SRAM] |  |
 | 0x2f56 | ⚗️ LEVEL_LOW_BARRIER | Word [SRAM] |  |
