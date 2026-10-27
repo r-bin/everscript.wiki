@@ -91,8 +91,12 @@
 | 0x0034 | ⚙️ DP_DECOMP_PAYLOAD_SIZE | Word | Uncompressed payload size in bytes passed to decompression dispatcher ($8C:988D). |
 | 0x0036 | ⚙️ DP_DECOMP_SRC_FAR_PTR | Far Pointer | 24-bit pointer ($36..$38) to compressed source data stream. |
 | 0x003a | ⚙️ DP_DECOMP_DST_FAR_PTR | Far Pointer | 24-bit pointer ($3A..$3C) to uncompressed destination memory buffer. |
+| 0x0059 | ⚙️ CAMERA_FINAL_X | Word | Final shaken camera horizontal scroll coordinate in pixels (written to PPU BG1HOFS). |
+| 0x005b | ⚙️ CAMERA_FINAL_Y | Word | Final shaken camera vertical scroll coordinate in pixels (written to PPU BG1VOFS). |
 | 0x0070 | ⚙️ DP_SCRATCH_70 | Word | Direct page scratch pointer; used by decompression and script string decoders. |
 | 0x0072 | ⚙️ HDMA_ENABLE_MASK | Byte | Restored into $420C by NMI handler at scanline 225 to enable Mode 7 perspective or HDMA color gradients. |
+| 0x00bf | ⚙️ CAMERA_BASE_X | Word | Base room viewport top-left world X coordinate before screen shake displacement. |
+| 0x00c1 | ⚙️ CAMERA_BASE_Y | Word | Base room viewport top-left world Y coordinate before screen shake displacement. |
 | 0x00c3 | ⚙️ SCREEN_SHAKING | Word [SRAM] | Game script variable: SCREEN SHAKING |
 | 0x00c5 | 🎥 SHAKE_OFFSET_X | Word | Horizontal camera displacement offset applied during active screen shaking. |
 | 0x00c7 | 🎥 SHAKE_OFFSET_Y | Word | Vertical camera displacement offset applied during active screen shaking. |
@@ -110,28 +114,31 @@
 | 0x00df | ⚙️ DP_SPRITE_SLICE_ATTR_FORMAT | Byte | Current slice format byte (bit 0 = size 8x8 vs 16x16/32x32, bits 1..3 = palette/priority). |
 | 0x00e0 | ⚙️ DP_SPRITE_SLICE_COUNT | Byte | Remaining slice count for current actor during sprite composition loop (func_C09040). |
 | 0x00e1 | ⚙️ DP_SPRITE_DESCRIPTOR_OFFSET | Byte | Current byte offset inside active sprite slice descriptor table (ldy.b #$01; sta.b $E1; adc.b #$04). |
-| 0x0100 | ⚙️ FRAME_COUNTER_1 | Word | Incremented every NMI interrupt ($80:8462); polled by wait_for_frame ($80:858C) for 60 Hz pacing. |
-| 0x0102 | ⚙️ FRAME_COUNTER_2 | Word | High word of 32-bit frame counter; increments when $7E:0100 wraps from $FFFF to $0000. |
-| 0x0104 | ⚙️ INPUT_P1 | Word | Controller 1 button mask; checked for player input, edge triggers, and typematic repeat. |
+| 0x0100 | ⚙️ PPU_FRAME_COUNTER_LOW | Word | Low 16 bits of 32-bit hardware frame counter; incremented every VBlank interrupt by nmi_v_blank_handler ($80:8460). |
+| 0x0102 | ⚙️ PPU_FRAME_COUNTER_HIGH | Word | High 16 bits of 32-bit hardware frame counter; incremented when low word overflows. |
+| 0x0104 | ⚙️ INPUT_P1_TRIGGERED_BUTTONS | Word | Player 1 controller buttons newly pressed this frame (edge-triggered / debounced); computed via ($4218 & ~$0104). |
 | 0x0105 | ⚙️ JOYPAD1_BUTTONS_HI | Byte | High byte of controller 1 input register (A, X, L, R buttons). |
-| 0x0106 | ⚙️ INIDISP_SHADOW | Word | Shadow of SNES register $2100; $008F = screen off, $000F = screen full brightness. |
-| 0x0108 | ⚙️ HTIME_SHADOW | Word | Shadow of $4207 (HTIMEL/HTIMEH) for raster IRQ horizontal position. |
-| 0x010a | ⚙️ VTIME_SHADOW | Word | Shadow of $4209 (VTIMEL/VTIMEH) for raster IRQ scanline position. |
-| 0x010e | ⚙️ BG4HOFS_SHADOW | Word | BG4 horizontal scroll offset; written twice to $210D during NMI. |
-| 0x0110 | ⚙️ BG4VOFS_SHADOW | Word | BG4 vertical scroll offset; written twice to $210E during NMI. |
-| 0x0112 | ⚙️ BG1VOFS_SHADOW | Word | BG1 vertical scroll offset; written twice to $210F during NMI. |
-| 0x0114 | ⚙️ BG1HOFS_SHADOW | Word | BG1 horizontal scroll offset; written twice to $2110 during NMI. |
-| 0x0116 | ⚙️ BG2VOFS_SHADOW | Word | BG2 vertical scroll offset; written twice to $2111 during NMI. |
-| 0x0118 | ⚙️ BG2HOFS_SHADOW | Word | BG2 horizontal scroll offset; written twice to $2112 during NMI. |
-| 0x011a | ⚙️ BG3VOFS_SHADOW | Word | BG3 vertical scroll offset; written twice to $2113 during NMI. |
-| 0x011c | ⚙️ BG3HOFS_SHADOW | Word | BG3 horizontal scroll offset; written twice to $2114 during NMI. |
-| 0x0122 | ⚙️ W12SEL_SHADOW | Byte | Window mask configuration for BG1 and BG2; written to $2123. |
-| 0x0123 | ⚙️ W34SEL_SHADOW | Byte | Window mask configuration for BG3 and BG4; written to $2124. |
-| 0x0124 | ⚙️ WOBJSEL_SHADOW | Byte | Window mask configuration for sprites; written to $2125. |
-| 0x0133 | ⚙️ PRNG_SEED_0 | Word | 64-bit PRNG seed state word 0; seeded at boot by latching PPU raster counters and XORing with $DEAD/$63C7. |
-| 0x0135 | ⚙️ PRNG_SEED_1 | Word | 64-bit PRNG seed state word 1; XORed with $BABE/$E294. |
-| 0x0137 | ⚙️ PRNG_SEED_2 | Word | 64-bit PRNG seed state word 2; XORed with $BEEF/$5A0D. |
-| 0x0139 | ⚙️ PRNG_SEED_3 | Word | 64-bit PRNG seed state word 3; XORed with $FACE/$18BF. |
+| 0x0106 | ⚙️ PPU_SHADOW_INIDISP | Word | PPU Screen Display Register shadow; low byte copied to hardware register $2100 (INIDISP: bits 0-3 brightness 0..15, bit 7 forced screen blank). |
+| 0x0108 | ⚙️ PPU_SHADOW_HTIMEL | Word | Hardware H-timer IRQ horizontal dot position shadow; copied to $4207 in VBlank. |
+| 0x010a | ⚙️ PPU_SHADOW_VTIMEL | Word | Hardware V-timer IRQ scanline position shadow; copied to $4209 in VBlank. |
+| 0x010e | ⚙️ PPU_SHADOW_BG1HOFS | Word | BG1 horizontal scroll offset shadow; low byte written to $210D, high byte written to $210D. |
+| 0x0110 | ⚙️ PPU_SHADOW_BG1VOFS | Word | BG1 vertical scroll offset shadow; low byte written to $210E, high byte written to $210E. |
+| 0x0112 | ⚙️ PPU_SHADOW_BG2HOFS | Word | BG2 horizontal scroll offset shadow; low byte written to $210F, high byte written to $210F. |
+| 0x0114 | ⚙️ PPU_SHADOW_BG2VOFS | Word | BG2 vertical scroll offset shadow; low byte written to $2110, high byte written to $2110. |
+| 0x0116 | ⚙️ PPU_SHADOW_BG3HOFS | Word | BG3 horizontal scroll offset shadow; written to $2111 (twice). |
+| 0x0118 | ⚙️ PPU_SHADOW_BG3VOFS | Word | BG3 vertical scroll offset shadow; written to $2112 (twice). |
+| 0x011a | ⚙️ PPU_SHADOW_BG4HOFS | Word | BG4 horizontal scroll offset shadow; written to $2113 (twice). |
+| 0x011c | ⚙️ PPU_SHADOW_BG4VOFS | Word | BG4 vertical scroll offset shadow; written to $2114 (twice). |
+| 0x0122 | ⚙️ PPU_SHADOW_W12SEL | Byte | Window 1 and 2 mask settings shadow for BG1 and BG2; copied to hardware register $2123. |
+| 0x0123 | ⚙️ PPU_SHADOW_W34SEL | Byte | Window 1 and 2 mask settings shadow for BG3 and BG4; copied to hardware register $2124. |
+| 0x0124 | ⚙️ PPU_SHADOW_WOBJSEL | Byte | Window 1 and 2 mask settings shadow for OBJ and Color math; copied to hardware register $2125. |
+| 0x0125 | ⚙️ VBLANK_CALLBACK_PTR | Far Pointer | 24-bit indirect execution vector ($7E:0125..$7E:0127) called during NMI via jml [$0125]. |
+| 0x0128 | ⚙️ VBLANK_QUEUED_CALLBACK_PTR | Far Pointer | Next 24-bit callback vector queued to replace $7E:0125 at end of current frame. |
+| 0x0133 | ⚙️ RNG_SEED_0 | Word | Cross-word carry pseudo-random number generator 16-bit seed word 0 (updated by func_C0859B). |
+| 0x0135 | ⚙️ RNG_SEED_1 | Word | Cross-word carry pseudo-random number generator 16-bit seed word 1. |
+| 0x0137 | ⚙️ RNG_SEED_2 | Word | Cross-word carry pseudo-random number generator 16-bit seed word 2. |
+| 0x0139 | ⚙️ RNG_SEED_3 | Word | Cross-word carry pseudo-random number generator 16-bit seed word 3 (combined $0133..$013A = 64-bit RNG state). |
+| 0x013b | ⚙️ VRAM_DMA_QUEUE_TAIL | Word | Read cursor index of deferred VRAM DMA queue (processed during VBlank). |
 | 0x013d | ⚙️ VRAM_DMA_QUEUE_CURSOR | Word | Cursor index into 16-slot deferred VRAM DMA transfer queue. |
 | 0x013f | ⚙️ VRAM_DMA_QUEUE | Byte×128 | 16-slot deferred VRAM DMA queue (8 bytes per descriptor: src bank/addr, dest VRAM addr, length). |
 | 0x0341 | ⚙️ LAST_ENTITY | Word | Entity slot index of most recently allocated or spawned actor. |
@@ -184,7 +191,19 @@
 | 0x07c8 | ⚙️ RING_MENU_CONSUMABLES | Word | [pointer] |
 | 0x0810 | ⚙️ RING_MENU_BOY | Word | [pointer] |
 | 0x0834 | ⚙️ RING_MENU_DOG | Word | [pointer] |
+| 0x0858 | ⚙️ AUX_ANIM_CHAN_0_ADDR | Word | 16-bit bytecode address of auxiliary / spell animation channel 0. |
+| 0x085a | ⚙️ AUX_ANIM_CHAN_0_BANK | Byte | Bank byte of auxiliary animation channel 0 bytecode. |
+| 0x085b | ⚙️ AUX_ANIM_CHAN_0_BASE | Word | Base bytecode address for looping auxiliary animation channel 0. |
+| 0x085d | ⚙️ AUX_ANIM_CHAN_0_DELAY | Byte | Frame delay countdown timer for auxiliary animation channel 0. |
+| 0x0866 | ⚙️ AUX_ANIM_CHAN_0_STEP | Word | Elapsed animation step counter for auxiliary animation channel 0. |
+| 0x0868 | ⚙️ AUX_ANIM_CHAN_1_ADDR | Word | 16-bit bytecode address of auxiliary / spell animation channel 1. |
+| 0x086a | ⚙️ AUX_ANIM_CHAN_1_BANK | Byte | Bank byte of auxiliary animation channel 1 bytecode. |
+| 0x086b | ⚙️ AUX_ANIM_CHAN_1_BASE | Word | Base bytecode address for looping auxiliary animation channel 1. |
+| 0x086d | ⚙️ AUX_ANIM_CHAN_1_DELAY | Byte | Frame delay countdown timer for auxiliary animation channel 1. |
+| 0x0876 | ⚙️ AUX_ANIM_CHAN_1_STEP | Word | Elapsed animation step counter for auxiliary animation channel 1. |
 | 0x08ee | ⚙️ MENU_SFX_INDEX | Word | Sound effect cue ID triggered when cursor moves or option is selected in menu/choice box. |
+| 0x08f6 | ⚙️ CAMERA_MAX_ROOM_X | Word | Maximum allowed horizontal camera scroll limit based on active room metatile dimensions. |
+| 0x08f8 | ⚙️ CAMERA_MAX_ROOM_Y | Word | Maximum allowed vertical camera scroll limit based on active room metatile dimensions. |
 | 0x0a26 | ⚙️ ACTIVE_PLAYER_PTR | Word | Direct pointer to active controlled player character entity record in WRAM. |
 | 0x0a35 | 🧑 BOY_MAX_HP | Word | Boy player maximum health points. |
 | 0x0a37 | 🧑 BOY_CURRENT_HP | Word |  |
@@ -265,13 +284,13 @@
 | 0x0ebe | ⚙️ RING_16_CURSOR_0EBE | Word | Cursor of a 16-byte-record ring at $5DC3-$6183. Moves on by 16 bytes per record; what the records are is not known. |
 | 0x0ec0 | ⚗️ DEFERRED_SPAWN_BUF | Byte×32 | Buffer storing entity spawn parameters queued during map transitions. |
 | 0x0ec2 | ⚙️ POINTER_NEXT_PROJECTILE_SLOT | Word |  |
-| 0x0ec6 | ⚙️ COPY_INPUT_P1 | Word | Joypad 1 held buttons (B, Y, Select, Start, Up, Down, Left, Right, A, X, L, R) read from $4218. |
+| 0x0ec6 | ⚙️ INPUT_P1_HELD_BUTTONS | Word | Player 1 controller buttons currently held down (raw auto-joypad read from hardware register $4218). |
 | 0x0f36 | ⚙️ STEP_DITHER_COUNTER | Word | Sub-pixel walk step dither accumulator for smooth actor movement. |
 | 0x0f38 | 🎥 CAMERA_SUBPIXEL_ACC | Word | Camera sub-pixel tracking fractional accumulator. |
 | 0x0f3a | ⚙️ VRAM_DMA_LOCK | Byte | In-flight active transfer counter / lock flag for deferred VRAM DMA queue. |
 | 0x0f3c | ⚙️ CGRAM_DMA_LOCK | Byte | In-flight active transfer counter / lock flag for deferred CGRAM DMA queue. |
 | 0x0f3e | 🧑 POINTER_BOY | Word | Pointer to Boy entity structure in WRAM |
-| 0x0f42 | 🎥 VIEWPORT_SCROLL_X | Word | Horizontal world coordinate of top-left camera viewport boundary. |
+| 0x0f42 | ⚙️ CAMERA_TARGET_ACTOR_PTR | Word | Pointer to primary actor entity record tracked by camera (points to Boy at $7E:4E89). |
 | 0x0f44 | 🎥 VIEWPORT_SCROLL_Y | Word | Vertical world coordinate of top-left camera viewport boundary. |
 | 0x0f5a | ⚙️ RING_MENU_DEBUG | Word | [pointer] |
 | 0x0f84 | 📖 MAP_HEADER_FLAGS | Word | Bitmask flags loaded from map header (layering, Mode 7, weather). |
@@ -292,11 +311,11 @@
 | 0x107e | ⚙️ TERRAIN_FRAME_INDICES | Byte×80 | Current animation frame indices for 80 terrain mutation channel slots. |
 | 0x10ce | ⚙️ TERRAIN_THRESHOLDS | Byte×80 | Frame threshold limits for 80 terrain mutation channel slots. |
 | 0x111e | ⚙️ TERRAIN_COUNTDOWNS | Byte×80 | Cycle countdown delay timers for 80 terrain mutation channel slots. |
-| 0x116e | ⚙️ MINIMAP_BUDGET_REG | Word | Chunk decompression CPU cycle budget limit for minimap rendering. |
-| 0x1170 | ⚗️ VRAM_STAGING_CURSOR | Word | Buffer cursor offset within pending VRAM upload staging area. |
-| 0x1172 | ⚙️ VRAM_STAGING_PENDING | Word | Byte count of dirty tile data awaiting DMA transfer to VRAM. |
-| 0x1174 | ⚗️ MINI_RADAR_BUFFER | Byte×64 | Decompressed minimap radar display coordinate buffer. |
-| 0x11f4 | ⚙️ SCRIPT_SLOT_MAILBOX | Word | Inter-thread script communication mailbox register; initialized to $FFFF at reset. |
+| 0x116e | ⚙️ VRAM_SINGLE_TILE_RATE_LIMIT | Word | Maximum number of individual 16-bit tile updates dispatched to VRAM per VBlank. |
+| 0x1170 | ⚙️ VRAM_SINGLE_TILE_QUEUE_TAIL | Word | Read cursor index of individual tile VRAM update ring buffer. |
+| 0x1172 | ⚙️ VRAM_SINGLE_TILE_QUEUE_HEAD | Word | Write cursor index of individual tile VRAM update ring buffer. |
+| 0x1174 | ⚙️ VRAM_SINGLE_TILE_DATA_QUEUE | Word×64 | Buffered 16-bit tile word values to be written to $2118 in VBlank. |
+| 0x11f4 | ⚙️ VRAM_SINGLE_TILE_ADDR_QUEUE | Word×64 | Destination VRAM word addresses written to $2116 corresponding to tile data queue. |
 | 0x1274 | 🎵 CURRENT_MUSIC_TRACK | Word | Active background music track index; initialized to $FFFF at reset. |
 | 0x1276 | ⚙️ SPRITE_FREE_LIST_HEAD | Word | Head pointer to available free nodes in dynamic sprite allocation pool ($7E:50A7..$7E:512F). |
 | 0x1278…0x1286 | ⚙️ PALETTE_SLOT_1…8 | Word×4 | Palette slots 1–8 |
@@ -308,7 +327,7 @@
 | 0x1292 | ⚙️ CGRAM_DMA_QUEUE_ENTRIES | Byte×224 | Deferred CGRAM DMA queue buffer (32 slots * 7 bytes: source pointer $26..$28, dest word offset $2E, size $12). |
 | 0x13d2 | ⚗️ TILE_ANIM_BUFFERS | Byte×30 | Intermediate staging buffers for animated tile family graphics. |
 | 0x1432 | ⚙️ ANIM_FRAME_HOLD_TIMER | Word | Remaining frame duration before advancing to next animated tile phase. |
-| 0x143a | 🐶 DOG_LEAD_DISTANCE | Word | Target follow distance offset maintaining dog companion spacing behind player. |
+| 0x143a | ⚙️ CAMERA_SECONDARY_ACTOR_PTR | Word | Pointer to secondary actor entity considered for camera framing (Dog at $7E:4F37). |
 | 0x1518 | ⚗️ HDMA_ACTIVE_BANK_PTR | Word | Pointer to active double-buffer table feeding HDMA channel tables. |
 | 0x151a | ⚗️ HDMA_BUFFER_A | Byte×36 | HDMA scanline table double-buffer Bank A (color gradients / perspective lines). |
 | 0x153e | ⚗️ HDMA_BUFFER_B | Byte×36 | HDMA scanline table double-buffer Bank B (color gradients / perspective lines). |
@@ -474,6 +493,8 @@
 | 0x22f8 | ⚙️ Enemy group initialized [0x48] (0x01)<br>📖 First Omnitopia entry — ship landing [0x49] (0x02)<br>⚙️ Hatch-entry flag [all Omnitopia rooms] (0x04)<br>⚙️ Returned from alarm / first-visit init [0x43/0x44/0x47] (0x08)<br>⚙️ Dog entered alarm room [0x43] (0x10)<br>📖 FAN_BOT #1 killed [0x43] (0x20)<br>⚙️ FAN_BOT #1 cleanup shown [0x43] (0x40)<br>📖 FAN_BOT #2 killed [0x43] (0x80) | Byte [SRAM] | Omnitopia cross-room session/persistent flags; 0x02 set before ship-landing cutscene in [0x49] (first entry), cleared by cutscene; 0x04 set before every cross-room CHANGE MAP from any Omnitopia room, cleared on fade-in; 0x08 = multi-use: "returned from alarm" reposition trigger in [0x43] OR "first-visit init" gate in [0x44]/[0x47]; 0x10 set when dog enters alarm room [0x43]; 0x20/0x80 = FAN_BOT kill flags set by kill scripts in [0x43] |
 | 0x22f9 | ⚙️ FAN_BOT #2 cleanup shown [0x43] (0x01)<br>📖 Knock hole visible (OBJ 2 state=9) [0x43] (0x02)<br>📖 Secret door open [0x43/0x45] (0x04)<br>⚙️ Arrived from jail hatch [0x49] (0x08)<br>📖 Lab cutscene phase 2 queued [0x46] (0x10)<br>⚙️ Energy core teleporter used [0x49] (0x20)<br>⚙️ Returned to jail from junkyard [0x7e/0x49] (0x40)<br>? (0x80) | Byte [SRAM] | Omnitopia cross-room flags; 0x04 = set when exiting [0x45] secret boss room, enables duct slide-down in [0x43]; 0x08 = triggers hatch fade-in spawn in [0x49]; 0x10 = set in [0x46] before CHANGE MAP → 0x19 for phase 2 lab cutscene; 0x20 = set when energy core teleporter first used in [0x49]; 0x40 = set on `[26,15]` step-on in [0x49] before CHANGE MAP to jail, triggers special `0x9b9692` path in [0x7e] |
 | 0x22fa…0x22fb | (gap) | Byte×2 [SRAM] | Unmapped |
+| 0x22fa | ⚙️ CAMERA_ZOOM_SCALE_X | Byte | Mode 7 horizontal scale factor for rooms utilizing perspective rendering (written to $211C). |
+| 0x22fb | ⚙️ CAMERA_ZOOM_SCALE_Y | Byte | Mode 7 vertical scale factor for rooms utilizing perspective rendering (written to $211C). |
 | 0x22fc | ⚙️ Desert Wrap Y counter [0x1b] (full byte) | Byte [SRAM] | Range 0–17 (0x11). Incremented when player walks off the north wrap edge (y≈0x22–0x23 tiles), teleporting +2 screens south. Decremented when walking off the south wrap edge (y≈0x68–0x69), teleporting −2 screens north. Clamped at max 17 on north overflow (no exit). When decremented below 0 from value 0, exits to 0x4f (East of Crustacia). The north-exit tile [3b,0c:3c,10] exits to 0x0a (Nobilia Market) independently of this counter. |
 | 0x22fd | ⚙️ Desert Wrap X counter [0x1b] (full byte) | Byte [SRAM] | Range 0–7. Decremented on left/east-edge wrap (x≈0x22–0x23), teleporting +2 screens east. Incremented on right/west-edge wrap (x≈0x6b–0x6c), teleporting −2 screens west. Clamps to 0–7; no exit condition on overflow. |
 | 0x22fe | ⚙️ WW landing attempt counter [0x36] | Byte [SRAM] | 0 = first entry; incremented on first outro pass; gates WindWalker NPC load |
@@ -606,26 +627,30 @@
 | 0x23d9 | UNKNOWN_ETERNAL_DUST_DROP_PROPERTY | Word [SRAM] | Boss rush |
 | 0x23db | Z_AFTER_TELEPORT | Word [SRAM] |  |
 | 0x23dd | ⚙️ ENEMY_SPAWNER_UNKNOWN_2 | Word [SRAM] | Mostly 0x0000 and 0xffff, once 0x0064 |
-| 0x23e9 | 🎥 CAMERA_BOUNDRY_X_START | Word [SRAM] | Game script variable: MAP X start |
-| 0x23eb | 🎥 CAMERA_BOUNDRY_Y_START | Word [SRAM] | Game script variable: MAP Y start |
-| 0x23ed | 🎥 CAMERA_BOUNDRY_X_END | Word [SRAM] | Game script variable: MAP X end |
-| 0x23ef | 🎥 CAMERA_BOUNDRY_Y_END | Word [SRAM] | Game script variable: MAP Y end |
-| 0x2401 | 🎥 CAMERA_X_MIN | Word [SRAM] | Active room camera viewport boundary coordinates (Min X, Max X, Min Y, Max Y). |
-| 0x2403 | 🎥 CAMERA_X_MAX | Word [SRAM] |  |
-| 0x2405 | 🎥 CAMERA_Y_MIN | Word [SRAM] |  |
-| 0x2407 | 🎥 CAMERA_Y_MAX | Word [SRAM] |  |
-| 0x2409 | 🎥 SHAKE_MAGNITUDE_X | Word | Maximum horizontal displacement magnitude for active screen shaking. |
+| 0x23e9 | ⚙️ CAMERA_ROOM_BOUND_LEFT | Word | Left boundary clamp limit (pixels) for active room camera. |
+| 0x23eb | ⚙️ CAMERA_ROOM_BOUND_TOP | Word | Top boundary clamp limit (pixels) for active room camera. |
+| 0x23ed | ⚙️ CAMERA_ROOM_BOUND_RIGHT | Word | Right boundary clamp limit (pixels) for active room camera. |
+| 0x23ef | ⚙️ CAMERA_ROOM_BOUND_BOTTOM | Word | Bottom boundary clamp limit (pixels) for active room camera. |
+| 0x2401 | ⚙️ VIEWPORT_LEFT_X | Word | Active camera on-screen viewport left edge in world pixels ($BF). |
+| 0x2403 | ⚙️ VIEWPORT_RIGHT_X | Word | Active camera on-screen viewport right edge in world pixels ($BF + 256). |
+| 0x2405 | ⚙️ VIEWPORT_TOP_Y | Word | Active camera on-screen viewport top edge in world pixels ($C1). |
+| 0x2407 | ⚙️ VIEWPORT_BOTTOM_Y | Word | Active camera on-screen viewport bottom edge in world pixels ($C1 + 224). |
+| 0x2409 | ⚙️ CAMERA_SPEED_FACTOR | Word | Camera panning smoothing and interpolation factor. |
 | 0x240b | 🎥 SHAKE_MAGNITUDE_Y | Word | Maximum vertical displacement magnitude for active screen shaking. |
 | 0x240d | VENDOR_RECOMMEND_CURRENCY_CHANGE | Word [SRAM] |  |
-| 0x240f | 🎥 CAMERA_DEADZONES | Byte×8 | Bounding deadzone coordinates controlling player-driven camera pan thresholds. |
-| 0x2413 | — | Word [SRAM] | Camera pan X target; written in FE Cutscenes 2 & 3 [0x51] |
-| 0x2415 | — | Word [SRAM] | Camera pan Y target; written in FE Cutscenes 2 & 3 [0x51] |
-| 0x241b | 🎥 FOREGROUND_OFFSET_X | Word [SRAM] | Dark forest only |
-| 0x241d | 🎥 FOREGROUND_OFFSET_Y | Word [SRAM] | Dark forest only |
+| 0x240f | ⚙️ CAMERA_DEADZONE_LEFT | Word | Left horizontal deadzone threshold before camera scrolls to follow player. |
+| 0x2411 | ⚙️ CAMERA_DEADZONE_RIGHT | Word | Right horizontal deadzone threshold before camera scrolls to follow player. |
+| 0x2413 | ⚙️ CAMERA_DEADZONE_TOP | Word | Top vertical deadzone threshold before camera scrolls to follow player. |
+| 0x2415 | ⚙️ CAMERA_DEADZONE_BOTTOM | Word | Bottom vertical deadzone threshold before camera scrolls to follow player. |
+| 0x2417 | ⚙️ CAMERA_WORLD_ORIGIN_X | Word | Room camera world horizontal origin anchor (metatiles) used in Mode 7 matrix math. |
+| 0x2419 | ⚙️ CAMERA_WORLD_ORIGIN_Y | Word | Room camera world vertical origin anchor (metatiles) used in Mode 7 matrix math. |
+| 0x241b | ⚙️ CAMERA_SCREEN_CENTER_X | Word | Screen center horizontal pixel coordinate offset for camera centering. |
+| 0x241d | ⚙️ CAMERA_SCREEN_CENTER_Y | Word | Screen center vertical pixel coordinate offset for camera centering. |
+| 0x241f | ⚙️ CAMERA_SCROLL_MODE | Word | Camera tracking mode enum (0 = Follow target player, 2 = Fixed / scripted focus). |
 | 0x2429 | ⚙️ TRIGGER_SCRIPT_LOCK | Word | Execution lock held while a step-on coordinate trigger script is running. |
-| 0x242b | 🎥 CAMERA_PAN_X | Word [SRAM] | Fixed camera target (x, y), or follow an entity. Two words that pin the camera to a fixed map point (x at `$242B`, y at `$242D`, top-left of the view). `$FFFF` |
-| 0x242d | 🎥 CAMERA_PAN_Y | Word [SRAM] |  |
-| 0x242f | 🎥 CAMERA_PAN_SPEED | Word [SRAM] | Default 0x80 (core.evs line 690) |
+| 0x242b | ⚙️ CAMERA_SCRIPTED_TARGET_X | Word | Forced scripted camera focus target X coordinate (-1 = follow player). |
+| 0x242d | ⚙️ CAMERA_SCRIPTED_TARGET_Y | Word | Forced scripted camera focus target Y coordinate (-1 = follow player). |
+| 0x242f | ⚙️ CAMERA_PAN_VELOCITY | Word | Transition panning speed between scripted camera targets. |
 | 0x2433 | ⚙️ ENEMY_SPAWNER_QUANTITY | Word [SRAM] |  |
 | 0x2435 | 🎥 SHAKE_DECAY_RATE | Word | Attenuation decay rate reducing screen shake intensity each frame. |
 | 0x2437 | ⚙️ MAP_PALETTE | Word [SRAM] | thraxx (0=orange, 7=white); waterfall (7=normal, 0=?); ivor/ebon (7=ebon/ivor, 4=?); greenhouse (6=dark?); storage (7=dark?) |
