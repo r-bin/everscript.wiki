@@ -147,6 +147,21 @@
 | 0x013b | ⚙️ VRAM_DMA_QUEUE_TAIL | Word | Read cursor index of deferred VRAM DMA queue (processed during VBlank). |
 | 0x013d | ⚙️ VRAM_DMA_QUEUE_CURSOR | Word | Cursor index into 16-slot deferred VRAM DMA transfer queue. |
 | 0x013f | ⚙️ VRAM_DMA_QUEUE | Byte×128 | 16-slot deferred VRAM DMA queue (8 bytes per descriptor: src bank/addr, dest VRAM addr, length). |
+| 0x015f | ⚙️ PALETTE_BG_1 | Word×16 | Background Palette 1 shadow buffer (16 colors, 32 bytes in 15-bit BGR555 format). |
+| 0x017f | ⚙️ PALETTE_BG_2 | Word×16 | Background Palette 2 shadow buffer (16 colors, 32 bytes in 15-bit BGR555 format). |
+| 0x019f | ⚙️ PALETTE_BG_3 | Word×16 | Background Palette 3 shadow buffer (16 colors, 32 bytes in 15-bit BGR555 format). |
+| 0x01bf | ⚙️ PALETTE_BG_4 | Word×16 | Background Palette 4 shadow buffer (16 colors, 32 bytes in 15-bit BGR555 format). |
+| 0x01df | ⚙️ PALETTE_BG_5 | Word×16 | Background Palette 5 shadow buffer (16 colors, 32 bytes in 15-bit BGR555 format). |
+| 0x01ff | ⚙️ PALETTE_BG_6 | Word×16 | Background Palette 6 shadow buffer (16 colors, 32 bytes in 15-bit BGR555 format). |
+| 0x021f | ⚙️ PALETTE_BG_7 | Word×16 | Background Palette 7 shadow buffer (16 colors, 32 bytes in 15-bit BGR555 format). |
+| 0x023f | ⚙️ PALETTE_SPR_0 | Word×16 | Sprite/OBJ Palette 0 shadow buffer (16 colors, 32 bytes in 15-bit BGR555 format). |
+| 0x025f | ⚙️ PALETTE_SPR_1 | Word×16 | Sprite/OBJ Palette 1 shadow buffer (16 colors, 32 bytes in 15-bit BGR555 format). |
+| 0x027f | ⚙️ PALETTE_SPR_2 | Word×16 | Sprite/OBJ Palette 2 shadow buffer (16 colors, 32 bytes in 15-bit BGR555 format). |
+| 0x029f | ⚙️ PALETTE_SPR_3 | Word×16 | Sprite/OBJ Palette 3 shadow buffer (16 colors, 32 bytes in 15-bit BGR555 format). |
+| 0x02bf | ⚙️ PALETTE_SPR_4 | Word×16 | Sprite/OBJ Palette 4 shadow buffer (16 colors, 32 bytes in 15-bit BGR555 format). |
+| 0x02df | ⚙️ PALETTE_SPR_5 | Word×16 | Sprite/OBJ Palette 5 shadow buffer (16 colors, 32 bytes in 15-bit BGR555 format). |
+| 0x02ff | ⚙️ PALETTE_SPR_6 | Word×16 | Sprite/OBJ Palette 6 shadow buffer (16 colors, 32 bytes in 15-bit BGR555 format). |
+| 0x031f | ⚙️ PALETTE_SPR_7 | Word×16 | Sprite/OBJ Palette 7 shadow buffer (16 colors, 32 bytes in 15-bit BGR555 format). |
 | 0x0341 | ⚙️ LAST_ENTITY | Word | Entity slot index of most recently allocated or spawned actor. |
 | 0x0343 | ⚙️ JOYPAD_REPEAT_TIMER | Word | Countdown timer before typematic joypad directional repeat begins. |
 | 0x0345 | ⚙️ JOYPAD_REPEAT_MASK | Word | Bitmask of joypad buttons eligible for typematic auto-repeat. |
@@ -328,22 +343,39 @@
 | 0x0b0b | ⚙️ ROOM_STEP_TRIGGER | Word | Pointer to step-on coordinate trigger descriptor table for current room. |
 | 0x0b0d | ⚙️ DOG_AI_AGGRESSION_SETTING | Word | Dog companion AI attack setting (0 = never attack, 1..5 = widest search radius). |
 | 0x0b0f | ⚔️ DOG_STAMINA_RECOVERY_RATE | Word | Combat Mechanics: Dog stamina recovery rate per frame tick (defaults to 2 in $8F:81BE). |
+| 0x0b15 | ⚙️ GAME_BOOT_SIGNATURE | Word | Warm boot RAM persistence validation signature word ($00A4 initialized in $80:8D30). |
+| 0x0b17 | ⚙️ NEW_GAME_INIT_FLAG | Word | Assertion flag set during cold start / reset sequence to trigger state clearing ($80:8D33). |
 | 0x0b19 | ⚙️ TIMER_1 | Word | Wave phase counter incremented per frame for HDMA underwater distortion. |
+| 0x0b1a | ⚙️ CONTROLLER_RAW_INPUT_HI | Byte | Upper 8 bits of raw controller button state (Start, Select, D-Pad). |
 | 0x0b1b | ⚙️ TIMER_2 | Word |  |
 | 0x0b1f | ⚙️ RING_MENU_SAVED_STACK_PTR | Word | Saved CPU stack pointer (S register) snapshot restored on ring menu closure. |
+| 0x0b21 | ⚙️ MENU_AUDIO_PAN_DIVISOR | Word | Stereo audio panning coordinate factor for ring menu items. |
+| 0x0b23 | ⚙️ MENU_AUDIO_SFX_PITCH | Word | Pitch divisor passed to SPC700 sound driver when ring menu rotates. |
+| 0x0b25 | ⚙️ MENU_AUDIO_SFX_VOLUME | Word | Volume scale factor applied to UI menu sound effects. |
 | 0x0b29 | ⚙️ HUD_DIRTY_UPDATE_FLAGS | Word | HUD refresh latch flags (bit 0 = tilemap redraw required, bit 2 = HUD hidden). |
+| 0x0b2a | ⚙️ BATTLE_STUN_TIMER | Byte | Hit stun / stagger duration countdown ticks applied to player during attack recovery. |
 | 0x0b2b | ⚙️ DIALOGUE_TIMER | Word | Delay timer tracking pause duration between dialogue lines. |
+| 0x0b2c | ⚙️ COMBAT_KNOCKBACK_ANGLE | Byte | Directional knockback angle index (0..255) applied on incoming heavy hits. |
 | 0x0b2f | ⚙️ ACTIVE_PLAYER_CHAR_INDEX | Word | Index of currently player-controlled character (0 = Boy, 3 = Dog). |
 | 0x0b31 | ⚗️ DIALOGUE_LINE_IDX | Word | Active text line index inside dialogue window buffer. |
 | 0x0b3b | ⚙️ ACTIVE_SAVE_SLOT | Word | SRAM save slot index (0..3); read from battery RAM $30:6001. |
 | 0x0b3d | ⚙️ FONT_GLYPH_HEIGHT | Word | Height of dialogue text font glyphs in scanlines (default 8). |
 | 0x0b3f | ⚗️ FONT_LINE_STRIDE | Word | Byte pitch stride between raster text lines in dialogue buffer. |
 | 0x0b41 | ⚗️ FONT_BUFFER_BASE | Word | Base address in High WRAM ($7F:A000) for 2bpp font glyph staging. |
+| 0x0b43 | ⚙️ DIALOGUE_AUDIO_BEEP_TICK | Byte | Cooldown timer ticks between successive speech typewriter sound effect triggers. |
 | 0x0b47 | ⚙️ WEAPON_CHARGE_PERCENTAGE | Word | Current physical attack charge meter level (0..100%). |
 | 0x0b49 | ⚙️ WEAPON_CHARGE_LEVEL_STAGE | Word | Attack charge stage tier (0 = Normal, 1 = Stage 1, 2 = Stage 2, 3 = Stage 3). |
 | 0x0b4d | ⚙️ WEAPON_STAMINA_RECOVERY_TIMER | Word | Cooldown timer controlling stamina gauge recharge rate after an attack. |
 | 0x0b4f | ⚙️ SCREEN_FLASH_COLOR | Word | 15-bit BGR color value for active screen flash overlay. |
+| 0x0b51 | ⚙️ ALCHEMY_CAST_EFFECT_ID | Word | Formula animation effect script identifier loaded into combat VM on cast. |
+| 0x0b57 | ⚙️ HUD_EXP_BAR_FLASH_TIMER | Word | Flash color cycle timer ticks when weapon or alchemy skill increases level. |
+| 0x0b6f | ⚙️ DIALOGUE_SCROLL_TIMER | Word | Typewriter text scroll delay counter decremented in per-frame tick ($8C:A229). |
+| 0x0b70 | ⚙️ DIALOGUE_SCROLL_FLAGS | Byte | Scroll flags controlling instantaneous text paging vs smooth vertical line scrolling. |
+| 0x0b77 | ⚙️ JOYPAD_BUTTON_HOLD_TIMER | Word | Duration in ticks current button has been held down continuously. |
+| 0x0b78 | ⚙️ JOYPAD_TURBO_REPEAT_PHASE | Byte | Autofire repeat pulse phase counter for held button inputs. |
+| 0x0b79 | ⚙️ JOYPAD_EDGE_TRIGGER_MASK | Word | Debounced button press event mask: buttons newly asserted on this frame ($8C:C5EA). |
 | 0x0b7f | 🎵 AUDIO_FADE_COUNTER | Word | Step counter tracking audio volume fade in/out transitions. |
+| 0x0b80 | ⚙️ WINDOW_FADE_ALPHA_LEVEL | Byte | Transparency alpha blend coefficient for UI overlay window borders ($8E:E5BA). |
 | 0x0b83 | ⚙️ ? | Word | Written 0x8000 by opcode 0x27 (Fade-out screen); used in room [0x38] |
 | 0x0ba1 | ⚙️ RING_MENU_SHOP | Word | [pointer] |
 | 0x0bf9 | ⚙️ RING_MENU_CURSOR_SECTOR | Word | Latched cursor sector index during ring menu item selection ($FFFF = unlatched). |
@@ -416,13 +448,26 @@
 | 0x11f4 | ⚙️ VRAM_SINGLE_TILE_ADDR_QUEUE | Word×64 | Destination VRAM word addresses written to $2116 corresponding to tile data queue. |
 | 0x1274 | 🎵 CURRENT_MUSIC_TRACK | Word | Active background music track index; initialized to $FFFF at reset. |
 | 0x1276 | ⚙️ SPRITE_FREE_LIST_HEAD | Word | Head pointer to available free nodes in dynamic sprite allocation pool ($7E:50A7..$7E:512F). |
-| 0x1278…0x1286 | ⚙️ PALETTE_SLOT_1…8 | Word×4 | Palette slots 1–8 |
 | 0x1278 | 🎵 SOUND_COMMAND_MAILBOX | Word | Sound effect request mailbox evaluated by APU interface routines. |
 | 0x1288 | ⚙️ SPRITE_VRAM_CACHE | Byte×6 | Dynamic VRAM allocation slot pointers for active actor sprite graphics. |
 | 0x128e | ⚙️ CGRAM_DMA_QUEUE_HEAD | Word | Head index cursor of deferred CGRAM DMA queue ($7E:1292, stride 7, wraps at 32 entries = $00E0). |
 | 0x1290 | ⚙️ ANIMATION_START | Word | Master frame tick counter synchronizing tile palette cycling and water animation. |
-| 0x1292…0x1371 | ⚙️ ANIMATION_STACK | — | Animation structs |
 | 0x1292 | ⚙️ CGRAM_DMA_QUEUE_ENTRIES | Byte×224 | Deferred CGRAM DMA queue buffer (32 slots * 7 bytes: source pointer $26..$28, dest word offset $2E, size $12). |
+| 0x1299 | ⚙️ CGRAM_QUEUE_SLOT_1 | Byte×7 | Partial CGRAM DMA slot 1 descriptor (7 bytes: src offset, bank, CGRAM dest, count). |
+| 0x12a0 | ⚙️ CGRAM_QUEUE_SLOT_2 | Byte×7 | Partial CGRAM DMA slot 2 descriptor (7 bytes: src offset, bank, CGRAM dest, count). |
+| 0x12a7 | ⚙️ CGRAM_QUEUE_SLOT_3 | Byte×7 | Partial CGRAM DMA slot 3 descriptor (7 bytes: src offset, bank, CGRAM dest, count). |
+| 0x12ae | ⚙️ CGRAM_QUEUE_SLOT_4 | Byte×7 | Partial CGRAM DMA slot 4 descriptor (7 bytes: src offset, bank, CGRAM dest, count). |
+| 0x12b5 | ⚙️ CGRAM_QUEUE_SLOT_5 | Byte×7 | Partial CGRAM DMA slot 5 descriptor (7 bytes: src offset, bank, CGRAM dest, count). |
+| 0x12bc | ⚙️ CGRAM_QUEUE_SLOT_6 | Byte×7 | Partial CGRAM DMA slot 6 descriptor (7 bytes: src offset, bank, CGRAM dest, count). |
+| 0x12c3 | ⚙️ CGRAM_QUEUE_SLOT_7 | Byte×7 | Partial CGRAM DMA slot 7 descriptor (7 bytes: src offset, bank, CGRAM dest, count). |
+| 0x12ca | ⚙️ CGRAM_QUEUE_SLOT_8 | Byte×7 | Partial CGRAM DMA slot 8 descriptor (7 bytes: src offset, bank, CGRAM dest, count). |
+| 0x12d1 | ⚙️ CGRAM_QUEUE_SLOT_9 | Byte×7 | Partial CGRAM DMA slot 9 descriptor (7 bytes: src offset, bank, CGRAM dest, count). |
+| 0x12d8 | ⚙️ CGRAM_QUEUE_SLOT_10 | Byte×7 | Partial CGRAM DMA slot 10 descriptor (7 bytes: src offset, bank, CGRAM dest, count). |
+| 0x12df | ⚙️ CGRAM_QUEUE_SLOT_11 | Byte×7 | Partial CGRAM DMA slot 11 descriptor (7 bytes: src offset, bank, CGRAM dest, count). |
+| 0x12e6 | ⚙️ CGRAM_QUEUE_SLOT_12 | Byte×7 | Partial CGRAM DMA slot 12 descriptor (7 bytes: src offset, bank, CGRAM dest, count). |
+| 0x12ed | ⚙️ CGRAM_QUEUE_SLOT_13 | Byte×7 | Partial CGRAM DMA slot 13 descriptor (7 bytes: src offset, bank, CGRAM dest, count). |
+| 0x12f4 | ⚙️ CGRAM_QUEUE_SLOT_14 | Byte×7 | Partial CGRAM DMA slot 14 descriptor (7 bytes: src offset, bank, CGRAM dest, count). |
+| 0x12fb | ⚙️ CGRAM_QUEUE_SLOT_15 | Byte×7 | Partial CGRAM DMA slot 15 descriptor (7 bytes: src offset, bank, CGRAM dest, count). |
 | 0x13d2 | ⚗️ TILE_ANIM_BUFFERS | Byte×30 | Intermediate staging buffers for animated tile family graphics. |
 | 0x1432 | ⚙️ ANIM_FRAME_HOLD_TIMER | Word | Remaining frame duration before advancing to next animated tile phase. |
 | 0x1434 | ⚙️ PENDING_TALK_TARGET_PTR | Word | Pointer to NPC actor entity currently being spoken to or interacted with ($FFFF = none). |
@@ -458,10 +503,24 @@
 | 0x163e | ⚙️ BG_SEAM_DMA_DEST_1 | Word | PPU Subsystem: VRAM destination word address 1 for BG metatile seam DMA transfer ($80:82E4). |
 | 0x1640 | ⚙️ BG_SEAM_DMA_DEST_2 | Word | PPU Subsystem: VRAM destination word address 2 for BG metatile seam DMA transfer. |
 | 0x1642 | ⚙️ BG_SEAM_DMA_DEST_3 | Word | PPU Subsystem: VRAM destination word address 3 for BG metatile seam DMA transfer. |
+| 0x2000 | ⚙️ AUDIO_CHAN_VOL_ATTEN_0 | Byte | Audio channel 0 master volume attenuation factor ($0F..$FF initialized by $8C:9DEE). |
+| 0x2001 | ⚙️ AUDIO_CHAN_VOL_ATTEN_1 | Byte | Audio channel 1 master volume attenuation factor ($1F..$FF). |
+| 0x2002 | ⚙️ AUDIO_CHAN_VOL_ATTEN_2 | Byte | Audio channel 2 master volume attenuation factor ($2F..$FF). |
+| 0x2003 | ⚙️ AUDIO_CHAN_VOL_ATTEN_3 | Byte | Audio channel 3 master volume attenuation factor ($3F..$FF). |
+| 0x2004 | ⚙️ AUDIO_CHAN_VOL_ATTEN_4 | Byte | Audio channel 4 master volume attenuation factor ($4F..$FF). |
+| 0x2005 | ⚙️ AUDIO_CHAN_VOL_ATTEN_5 | Byte | Audio channel 5 master volume attenuation factor ($5F..$FF). |
+| 0x2006 | ⚙️ AUDIO_CHAN_VOL_ATTEN_6 | Byte | Audio channel 6 master volume attenuation factor ($6F..$FF). |
+| 0x2007 | ⚙️ AUDIO_CHAN_VOL_ATTEN_7 | Byte | Audio channel 7 master volume attenuation factor ($7F..$FF). |
+| 0x2008 | ⚙️ AUDIO_CHAN_VOL_ATTEN_8 | Byte | Audio channel 8 master volume attenuation factor ($8F..$FF). |
+| 0x2009 | ⚙️ AUDIO_CHAN_VOL_ATTEN_9 | Byte | Audio channel 9 master volume attenuation factor ($9F..$FF). |
+| 0x200a | ⚙️ AUDIO_CHAN_VOL_ATTEN_A | Byte | Audio channel 10 master volume attenuation factor ($AF..$FF). |
+| 0x200b | ⚙️ AUDIO_CHAN_VOL_ATTEN_B | Byte | Audio channel 11 master volume attenuation factor ($BF..$FF). |
+| 0x200c | ⚙️ AUDIO_CHAN_VOL_ATTEN_C | Byte | Audio channel 12 master volume attenuation factor ($CF..$FF). |
+| 0x200d | ⚙️ AUDIO_CHAN_VOL_ATTEN_D | Byte | Audio channel 13 master volume attenuation factor ($DF..$FF). |
+| 0x200e | ⚙️ AUDIO_CHAN_VOL_ATTEN_E | Byte | Audio channel 14 master volume attenuation factor ($EF..$FF). |
+| 0x200f | ⚙️ AUDIO_CHAN_VOL_ATTEN_F | Byte | Audio channel 15 master volume attenuation factor ($FF). |
 | 0x2200 | ⚙️ SRAM_START_MARKER | Word [SRAM] | Boundary marking start of battery-backed persistent save RAM ($7E:2200..$7E:27FF). |
-| 0x2210…0x2233 | 🧑 BOY_NAME | Byte×35 [SRAM] |  |
 | 0x2210 | 🧑 BOY_NAME_BUFFER | Byte×36 [SRAM] | Custom player character name string buffer (ASCII/tile indices). |
-| 0x2234…0x2257 | 🐶 DOG_NAME | Byte×35 [SRAM] |  |
 | 0x2234 | 🐶 DOG_NAME_BUFFER | Byte×36 [SRAM] | Custom dog companion name string buffer (ASCII/tile indices). |
 | 0x2258 | ⚗️ ACID_RAIN (0x01)<br>⚗️ ATLAS (0x02)<br>⚗️ BARRIER (0x04)<br>⚗️ CALL_UP (0x08)<br>⚗️ CORROSION (0x10)<br>⚗️ CRUSH (0x20)<br>⚗️ CURE (0x40)<br>⚗️ DEFEND (0x80) | Byte [SRAM] | ATLAS taught in [0x0c] Inn (Atlas merchant step-on); BARRIER taught in [0x4d] palace (Horace, Path C first meeting) |
 | 0x2259 | ⚗️ DOUBLE_DRAIN (0x01)<br>⚗️ DRAIN (0x02)<br>⚗️ ENERGIZE (0x04)<br>⚗️ ESCAPE (0x08)<br>⚗️ EXPLOSION (0x10)<br>⚗️ FIREBALL (0x20)<br>⚗️ FIRE_POWER (0x40)<br>⚗️ FLASH (0x80) | Byte [SRAM] |  |
@@ -616,7 +675,6 @@
 | 0x22f7 | 📖 GATE_BOT #8 killed [0x48] (0x01)<br>📖 GATE_BOT #9 killed [0x48] (0x02)<br>📖 GATE_BOT #10 killed [0x48] (0x04)<br>📖 GATE_BOT #11 killed [0x48] (0x08)<br>📖 GATE_BOT #12 killed [0x48] (0x10)<br>📖 GATE_BOT #13 killed [0x48] (0x20)<br>📖 GATE_BOT #14 killed [0x48] (0x40)<br>📖 GATE_BOT #15 killed [0x48] (0x80) | Byte [SRAM] | Metroplex Tunnels [0x48] GATE_BOT kill persistence flags — robots #8–15; full byte used |
 | 0x22f8 | ⚙️ Enemy group initialized [0x48] (0x01)<br>📖 First Omnitopia entry — ship landing [0x49] (0x02)<br>⚙️ Hatch-entry flag [all Omnitopia rooms] (0x04)<br>⚙️ Returned from alarm / first-visit init [0x43/0x44/0x47] (0x08)<br>⚙️ Dog entered alarm room [0x43] (0x10)<br>📖 FAN_BOT #1 killed [0x43] (0x20)<br>⚙️ FAN_BOT #1 cleanup shown [0x43] (0x40)<br>📖 FAN_BOT #2 killed [0x43] (0x80) | Byte [SRAM] | Omnitopia cross-room session/persistent flags; 0x02 set before ship-landing cutscene in [0x49] (first entry), cleared by cutscene; 0x04 set before every cross-room CHANGE MAP from any Omnitopia room, cleared on fade-in; 0x08 = multi-use: "returned from alarm" reposition trigger in [0x43] OR "first-visit init" gate in [0x44]/[0x47]; 0x10 set when dog enters alarm room [0x43]; 0x20/0x80 = FAN_BOT kill flags set by kill scripts in [0x43] |
 | 0x22f9 | ⚙️ FAN_BOT #2 cleanup shown [0x43] (0x01)<br>📖 Knock hole visible (OBJ 2 state=9) [0x43] (0x02)<br>📖 Secret door open [0x43/0x45] (0x04)<br>⚙️ Arrived from jail hatch [0x49] (0x08)<br>📖 Lab cutscene phase 2 queued [0x46] (0x10)<br>⚙️ Energy core teleporter used [0x49] (0x20)<br>⚙️ Returned to jail from junkyard [0x7e/0x49] (0x40)<br>? (0x80) | Byte [SRAM] | Omnitopia cross-room flags; 0x04 = set when exiting [0x45] secret boss room, enables duct slide-down in [0x43]; 0x08 = triggers hatch fade-in spawn in [0x49]; 0x10 = set in [0x46] before CHANGE MAP → 0x19 for phase 2 lab cutscene; 0x20 = set when energy core teleporter first used in [0x49]; 0x40 = set on `[26,15]` step-on in [0x49] before CHANGE MAP to jail, triggers special `0x9b9692` path in [0x7e] |
-| 0x22fa…0x22fb | (gap) | Byte×2 [SRAM] | Unmapped |
 | 0x22fa | ⚙️ CAMERA_ZOOM_SCALE_X | Byte | Mode 7 horizontal scale factor for rooms utilizing perspective rendering (written to $211C). |
 | 0x22fb | ⚙️ CAMERA_ZOOM_SCALE_Y | Byte | Mode 7 vertical scale factor for rooms utilizing perspective rendering (written to $211C). |
 | 0x22fc | ⚙️ Desert Wrap Y counter [0x1b] (full byte) | Byte [SRAM] | Range 0–17 (0x11). Incremented when player walks off the north wrap edge (y≈0x22–0x23 tiles), teleporting +2 screens south. Decremented when walking off the south wrap edge (y≈0x68–0x69), teleporting −2 screens north. Clamped at max 17 on north overflow (no exit). When decremented below 0 from value 0, exits to 0x4f (East of Crustacia). The north-exit tile [3b,0c:3c,10] exits to 0x0a (Nobilia Market) independently of this counter. |
@@ -1088,6 +1146,21 @@
 | 0x507d | ⚙️ MAP_ANIM_DESCRIPTORS | Byte×34 | ROM pointers to animated tile sequence descriptor definitions. |
 | 0x50a7 | ⚙️ SPRITE_ALLOC_POOL | Byte×136 | Dynamic sprite allocation node pool (17 nodes * 8 bytes: +$00 prev, +$02 next, +$04 state $FFFF=free, +$06 parent). |
 | 0x50ad | ⚔️ SPRITE_VRAM_ALLOC_TABLE | Byte | Sprite VRAM block allocation table. Used by the dynamic sprite engine in bank $80 to allocate VRAM tile slots for dynamic actors, weapon animations, and particl |
+| 0x50af | ⚙️ SPRITE_SORT_BUCKET_1 | Byte×8 | Y-sorted sprite display list bucket 1 (Screen Y 64..127): +0 prev, +2 next, +4 key, +6 tail. |
+| 0x50b7 | ⚙️ SPRITE_SORT_BUCKET_2 | Byte×8 | Y-sorted sprite display list bucket 2 (Screen Y 128..191): +0 prev, +2 next, +4 key, +6 tail. |
+| 0x50bf | ⚙️ SPRITE_SORT_BUCKET_3 | Byte×8 | Y-sorted sprite display list bucket 3 (Screen Y 192..255): +0 prev, +2 next, +4 key, +6 tail. |
+| 0x50c7 | ⚙️ SPRITE_SORT_BUCKET_4 | Byte×8 | Y-sorted sprite display list bucket 4 (Screen Y 256..319): +0 prev, +2 next, +4 key, +6 tail. |
+| 0x50cf | ⚙️ SPRITE_SORT_BUCKET_5 | Byte×8 | Y-sorted sprite display list bucket 5 (Screen Y 320..383): +0 prev, +2 next, +4 key, +6 tail. |
+| 0x50d7 | ⚙️ SPRITE_SORT_BUCKET_6 | Byte×8 | Y-sorted sprite display list bucket 6 (Screen Y 384..447): +0 prev, +2 next, +4 key, +6 tail. |
+| 0x50df | ⚙️ SPRITE_SORT_BUCKET_7 | Byte×8 | Y-sorted sprite display list bucket 7 (Screen Y 448..511): +0 prev, +2 next, +4 key, +6 tail. |
+| 0x50e7 | ⚙️ SPRITE_SORT_BUCKET_8 | Byte×8 | Y-sorted sprite display list bucket 8 (Screen Y 512..575): +0 prev, +2 next, +4 key, +6 tail. |
+| 0x50ef | ⚙️ SPRITE_SORT_BUCKET_9 | Byte×8 | Y-sorted sprite display list bucket 9 (Screen Y 576..639): +0 prev, +2 next, +4 key, +6 tail. |
+| 0x50f7 | ⚙️ SPRITE_SORT_BUCKET_10 | Byte×8 | Y-sorted sprite display list bucket 10 (Screen Y 640..703): +0 prev, +2 next, +4 key, +6 tail. |
+| 0x50ff | ⚙️ SPRITE_SORT_BUCKET_11 | Byte×8 | Y-sorted sprite display list bucket 11 (Screen Y 704..767): +0 prev, +2 next, +4 key, +6 tail. |
+| 0x5107 | ⚙️ SPRITE_SORT_BUCKET_12 | Byte×8 | Y-sorted sprite display list bucket 12 (Screen Y 768..831): +0 prev, +2 next, +4 key, +6 tail. |
+| 0x510f | ⚙️ SPRITE_SORT_BUCKET_13 | Byte×8 | Y-sorted sprite display list bucket 13 (Screen Y 832..895): +0 prev, +2 next, +4 key, +6 tail. |
+| 0x5117 | ⚙️ SPRITE_SORT_BUCKET_14 | Byte×8 | Y-sorted sprite display list bucket 14 (Screen Y 896..959): +0 prev, +2 next, +4 key, +6 tail. |
+| 0x511f | ⚙️ SPRITE_SORT_BUCKET_15 | Byte×8 | Y-sorted sprite display list bucket 15 (Screen Y 960..1023): +0 prev, +2 next, +4 key, +6 tail. |
 | 0x5127 | ⚙️ SPRITE_DRAW_QUEUE_HEAD | Word | Head pointer to sorted sprite render queue ($7E:512F..$7E:516F); traversed by func_C096BB. |
 | 0x512f | ⚙️ SPRITE_DRAW_QUEUE_NODES | Byte×64 | Dynamic sprite draw queue nodes (stride 16 bytes: +$00 next link, +$04 state, +$06 X, +$08 Y, +$0A attr flags, +$0C..$0E 24-bit slice table ptr). |
 | 0x6187 | ⚗️ SPRITE_CGRAM_SHADOW | Byte×32 | Sprite palette shadow buffer DMA-copied to SNES CGRAM during VBLANK. |
@@ -1095,10 +1168,15 @@
 | 0x6289 | ⚙️ OAM_SLICE_DESCRIPTORS | Byte×28 | Hardware sprite OAM tile slice position and attribute descriptor array. |
 | 0x62a5 | ⚙️ TILE_ANIM_VRAM_OFFSETS | Byte×224 | Source VRAM tile offset table for animated tile family cycling. |
 | 0x6387 | ⚔️ PROJECTILE_SLOTS_BASE | Byte×352 | Combat Engine: 8-slot active physics projectile array (stride 44 bytes; +$06 sprite, +$10 active, +$14 X, +$16 Y, +$18 Z, +$1E life, +$26 behaviour, +$28 power). |
+| 0x6c91 | ⚙️ DYNAMIC_VRAM_TILES_8X8 | Byte×1599 | Staging buffer for dynamic 8x8 4bpp SNES sprite tiles ($7E:6C91..$7E:72D0, 32 bytes per tile) queued for VRAM DMA by obj_tile_allocate ($C0:A4B5). |
 | 0x72d1 | ⚙️ SPRITE_TILE_STAGING_BUF | Byte×1024 | Staging buffer for 4bpp sprite tile graphics unpacked dynamically before VRAM DMA upload (128 bytes per 16x16 tile). |
 | 0x7321 | ⚗️ LAVA_PALETTE_ROTATION | Byte×16 | Animated palette rotation buffer for bubbling molten lava surface glow. |
 | 0x7331 | ⚗️ CRYSTAL_PALETTE_CYCLE | Byte×16 | Animated palette cycling buffer for glowing crystalline minerals. |
+| 0x7d51 | ⚙️ TIER1_TILE_SLOT_LOOKUP | Byte×6228 | Tier 1 dynamic sprite tile frame direct lookup table ($7E:7D51..$7E:95A4), mapping frame/tile ID to allocated cache slot index. |
+| 0x95a5 | ⚙️ TIER1_CACHE_SLOT_TILES | Word×128 | Tier 1 dynamic sprite tile slot table ($7E:95A5..$7E:96A4, 128 words), tracking which tile ID occupies each VRAM slot. |
 | 0x96a5 | ⚙️ OBJ_TILE_LRU_PREV | Byte | OBJ 8x8 tile cache, prev links (130 bytes). `prev[i]` of the OBJ tile cache lists; see `$7E9727`. `$7E9725` = `prev[$80]` (next slot to evict), `$7E9726` = `pre |
+| 0x9725 | ⚙️ TIER1_LRU_HEAD_NODE | Byte | Most recently used (MRU) slot index in Tier 1 dynamic sprite tile cache. |
+| 0x9726 | ⚙️ TIER1_LRU_TAIL_NODE | Byte | Least recently used (LRU) slot index in Tier 1 dynamic sprite tile cache (selected for next eviction). |
 | 0x9727 | ⚙️ OBJ_TILE_LRU_NEXT | Byte | OBJ 8x8 tile cache, next links (130 bytes). Doubly linked list over the 128 dynamic OBJ tile slots; a slot number is the OBJ tile number (VRAM word `$6000 + slo |
 | 0x97a9 | ⚙️ VRAM_TILE_PATTERN_LOOKUP | Byte×256 | Lookup table mapping ROM sprite pattern ID to allocated dynamic VRAM slot. |
 | 0xa000 | ⚗️ FONT_GLYPH_STAGING | Byte×14366 | High WRAM 2bpp font glyph rendering and decompression staging buffer. |
